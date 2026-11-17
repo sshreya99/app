@@ -1,57 +1,79 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-import { HOME } from "@/constants/testIds";
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import '@/App.css';
+import { AnimatePresence, MotionConfig } from 'framer-motion';
+import { JourneyContext } from '@/context/JourneyContext';
+import { audio } from '@/lib/audio';
+import { scrollToId } from '@/lib/scroll';
+import { STAMPS } from '@/data/wedding';
+import Loader from '@/components/cinematic/Loader';
+import Intro from '@/components/cinematic/Intro';
+import Journey from '@/scenes/Journey';
+import { Dock } from '@/components/navigation/Dock';
+import { JourneyMap } from '@/components/navigation/JourneyMap';
+import { RouteTransition } from '@/components/navigation/RouteTransition';
+import { PassportDrawer } from '@/components/passport/PassportDrawer';
+import { StampToast } from '@/components/passport/StampToast';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+const load = (k, f) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? f; } catch { return f; } };
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
+export default function App() {
+  const [stage, setStage] = useState('loading');
+  const [stamps, setStamps] = useState(() => (Array.isArray(load('soor-stamps', [])) ? load('soor-stamps', []) : []));
+  const [muted, setMuted] = useState(false);
+  const [reduced, setReduced] = useState(() => load('soor-reduced', window.matchMedia('(prefers-reduced-motion: reduce)').matches));
+  const [panel, setPanel] = useState(null);
+  const [toast, setToast] = useState(null);
+  const [route, setRoute] = useState(null);
+  const [pending, setPending] = useState(null);
+  const stampsRef = useRef(stamps);
 
-  useEffect(() => {
-    helloWorldApi();
+  useEffect(() => { localStorage.setItem('soor-stamps', JSON.stringify(stamps)); }, [stamps]);
+  useEffect(() => { localStorage.setItem('soor-reduced', JSON.stringify(reduced)); document.documentElement.classList.toggle('calm', reduced); }, [reduced]);
+
+  const collect = useCallback((id) => {
+    if (stampsRef.current.includes(id)) return;
+    stampsRef.current = [...stampsRef.current, id];
+    setStamps(stampsRef.current);
+    const s = STAMPS.find((x) => x.id === id);
+    if (s) { setToast({ ...s, key: Date.now() }); audio.sfx('stamp'); }
   }, []);
 
-  return (
-    // The marker attribute below lets the platform probe detect the stock splash — remove it with this page
-    <div data-emergent-splash>
-      <header className="App-header">
-        <a
-          data-testid={HOME.emergentLink}
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
+  const toggleMute = useCallback(() => {
+    setMuted((m) => { const next = !m; audio.setMuted(next); if (!next) audio.startMusic(); return next; });
+  }, []);
 
-function App() {
+  const finishIntro = useCallback(() => { localStorage.setItem('soor-intro-seen', '1'); setStage('journey'); }, []);
+  const replayIntro = useCallback(() => { setPanel(null); window.scrollTo(0, 0); setStage('intro'); }, []);
+  const clearPending = useCallback(() => setPending(null), []);
+
+  const travelTo = useCallback((id, label) => {
+    setPanel(null);
+    if (stage !== 'journey') { setPending(id); setStage('journey'); return; }
+    if (reduced) { scrollToId(id, { immediate: true }); return; }
+    audio.sfx('whoosh');
+    setRoute({ id, label, key: Date.now() });
+    setTimeout(() => scrollToId(id, { immediate: true }), 700);
+    setTimeout(() => setRoute(null), 1500);
+  }, [stage, reduced]);
+
+  const ctx = useMemo(() => ({
+    stage, stamps, collect, muted, toggleMute, reduced, setReduced, panel, setPanel, travelTo, replayIntro, pending, clearPending,
+  }), [stage, stamps, collect, muted, toggleMute, reduced, panel, travelTo, replayIntro, pending, clearPending]);
+
   return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </div>
+    <JourneyContext.Provider value={ctx}>
+      <MotionConfig reducedMotion={reduced ? 'always' : 'never'}>
+        <div className="grain min-h-screen" data-testid="soor-app">
+          <AnimatePresence>{stage === 'loading' && <Loader key="loader" onDone={() => setStage('intro')} />}</AnimatePresence>
+          {stage === 'intro' && <Intro onDone={finishIntro} />}
+          {stage === 'journey' && <Journey />}
+          {stage === 'journey' && <Dock />}
+          <PassportDrawer open={panel === 'passport'} onClose={() => setPanel(null)} />
+          <JourneyMap open={panel === 'map'} onClose={() => setPanel(null)} />
+          <StampToast toast={toast} onDone={() => setToast(null)} />
+          <RouteTransition route={route} />
+        </div>
+      </MotionConfig>
+    </JourneyContext.Provider>
   );
 }
-
-export default App;

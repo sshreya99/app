@@ -1,0 +1,127 @@
+{
+  "project_name": "SOOR — सुर",
+  "app_type": "3d_experience / cinematic single-page invitation",
+  "groom_and_bride": "Rohan Shah & Surabhi Mishra",
+  "wedding_date": "26 January 2027",
+  "primary_location": "Lucknow",
+  "mandatory_palette": {
+    "sunset_peach": "#F5BFA6",
+    "dusty_rose": "#E9A098",
+    "warm_champagne": "#F6D6B5",
+    "terracotta": "#B96763",
+    "rosewood": "#8C4F50",
+    "antique_gold": "#D9A34B",
+    "deep_plum": "#783F54",
+    "muted_peacock_teal": "#597D72",
+    "cream": "#FFF8F0",
+    "saffron": "#E28743",
+    "coral": "#E07A5F",
+    "marigold": "#FFB703"
+  },
+  "typography": {
+    "regal_heading": "Cinzel, Cormorant Garamond, serif",
+    "script_accent": "Great Vibes, Alex Brush, cursive",
+    "body_text": "Plus Jakarta Sans, Outfit, sans-serif",
+    "passport_mono": "Courier Prime, monospace",
+    "font_imports_url": "https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Courier+Prime:wght@400;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap",
+    "sizes": {
+      "h1_hero": "text-4xl sm:text-5xl lg:text-6xl tracking-tight font-bold",
+      "h2_section": "text-2xl sm:text-3xl lg:text-4xl font-semibold",
+      "h3_card": "text-xl sm:text-2xl font-medium",
+      "body": "text-base sm:text-lg leading-relaxed",
+      "caption_stamp": "text-xs sm:text-sm uppercase tracking-widest font-mono"
+    }
+  },
+  "design_theme": {
+    "vibe": "Warm, romantic, Indian palace courtyard at sunset",
+    "textures": [
+      "embossed leather",
+      "gold foil borders",
+      "handmade parchment paper texture",
+      "embroidered zardozi motifs",
+      "vintage brass latches and buckles"
+    ],
+    "prohibited_styles": [
+      "cold blue tech backgrounds",
+      "plain white stark SaaS boxes",
+      "neon purple or cyber gradients",
+      "generic Vercel/Stripe card design",
+      "Inter font for headings"
+    ]
+  },
+  "key_narrative_sections": [
+    {
+      "id": "scene-1-intro",
+      "title": "Sunset Sky Intro & Falling Vintage Suitcase",
+      "key_elements": "3D animated vintage suitcase falling from top of screen into a warm sunset cloud scene with floating marigold petals; interactive latch unlock button 'Unlock Your Journey'; buckle unlatches with audio feedback; 3D suitcase lid rotates open; leather passport rises with gold foil SOOR monogram."
+    },
+    {
+      "id": "scene-2-passport-opening",
+      "title": "3D Passport Book & Stamp Press",
+      "key_elements": "Realistic passport book cover with 'SOOR / PASSPORT TO CELEBRATION / Rohan & Surabhi / 26 January 2027'; 3D page turn effect; heavy red ink stamp 'SOOR JOURNEY APPROVED' slams down with sound effect and particles."
+    },
+    {
+      "id": "scene-3-california-story",
+      "title": "California Love Story (San Francisco to Los Angeles to San Jose)",
+      "key_elements": "Split path scroll narrative: Rohan in San Francisco (Golden Gate Bridge visual) & Surabhi in Los Angeles (Palm trees golden hour); animated SVG routes converging at San Jose Civic (~7:45PM 'Surabhi, let's go.'); emotional text montage 'Two separate paths. One shared melody. Now, a lifetime together.'"
+    },
+    {
+      "id": "scene-4-flight-path",
+      "title": "Scroll-Driven Airplane Flying Path",
+      "key_elements": "Interactive mini airplane SVG flying along a winding dotted flight line across the continent with glowing golden particle trail as the user scrolls."
+    },
+    {
+      "id": "scene-5-india-itinerary",
+      "title": "India Destination Chapters",
+      "key_elements": "Vadodara (Laxmi Vilas Palace hero card: Mandap Muhurat, Haldi, Mosadu, Sangeet) -> Flight transition banner 'SOOR 2027 now boarding, Destination: Lucknow' -> Lucknow Climax (Rumi Darwaza & Bara Imambara artwork: Mehndi, Haldi, Sangeet Carnival, Main Wedding Ceremony climax) -> Receptions in Vadodara & Rajahmundry (Godavari River theme)."
+    },
+    {
+      "id": "scene-6-stamp-collection",
+      "title": "Collectible Passport Stamps Drawer",
+      "key_elements": "7 interactive collectible stamps (SF, LA, San Jose, Vadodara, Lucknow, Vadodara Reception, Rajahmundry) with hover descriptions, audio press feedback, and quick jump to corresponding chapter."
+    },
+    {
+      "id": "scene-7-boarding-pass-rsvp",
+      "title": "Confirm Your Boarding RSVP",
+      "key_elements": "Boarding pass styled RSVP ticket with barcode, seat number 'FOREVER-2027', flight 'SOOR-0126', guest name input, dietary selection, attendance toggle, and confirmation stamp."
+    },
+    {
+      "id": "scene-8-closing",
+      "title": "Closing Grandeur",
+      "key_elements": "Sunset palace courtyard silhouette with sparkling fireworks/diya lights; closing quote 'Every journey has a destination. Ours begins with forever.' and option to replay or share invitation."
+    }
+  ],
+  "navigation_dock": {
+    "type": "Floating travel-style bottom/top dock",
+    "features": [
+      "Non-corporate compass & passport icon button",
+      "Interactive Journey Map modal/drawer",
+      "Ambient Web Audio music player toggle (soft sitar & piano melody)",
+      "Skip Intro button for instant access",
+      "Replay Experience button",
+      "Stamp Collection drawer trigger"
+    ]
+  },
+  "image_urls": {
+    "golden_gate_sf": "https://images.unsplash.com/photo-1541464522988-31b420f688b9?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHszfHxTYW4lMjBGcmFuY2lzY28lMjBHb2xkZW4lMjBHYXRlJTIwc3Vuc2V0fGVufDB8fHx8MTc5NDk1NjMxNXww&ixlib=rb-4.1.0&q=85",
+    "la_palm_trees": "https://images.unsplash.com/photo-1580655653885-65763b2597d0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNDR8MHwxfHNlYXJjaHwyfHxMb3MlMjBBbmdlbGVzJTIwcGFsbSUyMHRyZWVzJTIwc3Vuc2V0fGVufDB8fHx8MTc5NDk1NjMxNXww&ixlib=rb-4.1.0&q=85",
+    "indian_palace_sunset": "https://images.pexels.com/photos/35832666/pexels-photo-35832666.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "jaipur_palace_gold": "https://images.pexels.com/photos/31836726/pexels-photo-31836726.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+  },
+  "general_ui_ux_guidelines": {
+    "testing": "All interactive buttons, inputs, tabs, audio toggles, and modals MUST contain descriptive kebab-case data-testid attributes (e.g., data-testid='unlock-suitcase-button', data-testid='music-toggle-button', data-testid='passport-stamp-sf').",
+    "responsiveness": "Mobile-first approach with full support for touch gestures, swipeable passport pages, readable typography, and unclipped layouts on 375px+ screens.",
+    "audio": "Browser Web Audio API generated warm ambient sitar/synth drone melody on first user interaction with volume control and muted default if required.",
+    "accessibility": "High-contrast text on gold/terracotta backgrounds, keyboard navigation support for modals, and aria labels on icon buttons."
+  },
+  "instructions_to_main_agent": [
+    "Use Framer Motion for 3D card flips, suitcase lid opening, page turning, and stamp drop animations.",
+    "Ensure all 12 color tokens from the mandatory palette are defined in tailwind config or CSS variables.",
+    "Import Google Fonts (Cinzel, Great Vibes, Cormorant Garamond, Plus Jakarta Sans) in index.html or index.css.",
+    "Keep all event details as easily editable placeholders while making the UI feel complete, luxurious, and deeply emotional.",
+    "Add testid attributes to every actionable item."
+  ]
+},
+path: "/app/design_guidelines.json",
+overwrite: true
+}

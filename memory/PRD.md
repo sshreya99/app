@@ -1,0 +1,38 @@
+# SOOR — सुर · Cinematic Wedding Invitation (PRD)
+
+## Original problem statement
+"PROJECT: SOOR — A Journey Written in the Stars, Carried by Melody." Build a complete, cinematic, highly interactive Indian luxury wedding invitation website for Rohan Shah & Surabhi Mishra (26 January 2027, Lucknow). The user's full brief covered: a sunset sky intro, a falling suitcase that unlocks, a 3D passport that opens with a "SOOR JOURNEY APPROVED" stamp, the California love story (SF / LA / San Jose meeting at San Jose Civic around 7:45 PM, "Surabhi, let's go."), a scroll-driven airplane flight across the site, India itinerary chapters (Vadodara with Laxmi Vilas Palace, Lucknow with Rumi Darwaza & Bara Imambara, the Wedding, Vadodara Reception, Rajahmundry on the Godavari), 7 collectible stamps, travel-style navigation, an RSVP boarding pass, original audio, reduced motion, mobile-first design, a mandated palette, and never inventing dates or venues.
+
+User choices: event details stay as editable placeholders; RSVP is static for now (next phase); gentle original melody generated in the browser plus sound effects; AI-generated storybook illustrations based on the references.
+
+## Architecture
+- React (CRA + craco) + Tailwind, framer-motion (UI and reveals), GSAP ScrollTrigger and MotionPath (scroll scrubs), Lenis (smooth scrolling), and CSS 3D for the suitcase and passport. No backend use yet.
+- Data: `src/data/wedding.js` holds all events, stamps, flights and map stops. Placeholder value: `TBA`.
+- Audio: `src/lib/audio.js` uses the Web Audio API to play a tanpura drone, Bhupali santoor-like phrases and the sound effects.
+- Flight: `components/flight/FlightLayer.jsx` builds one route down the whole page from `[data-wp]` markers. The plane follows where the route crosses the middle of the screen.
+- Scenes: `src/scenes/*` use sticky stages scrubbed through the `useScrub` hook.
+- Progress: stamps and the reduced-motion setting are saved in localStorage.
+- Assets: `/public/assets/*.webp` are AI-generated illustrations, character cut-outs and the user's emblem and caricature.
+
+## User personas
+- Wedding guests, mostly on phones, who need dates, venues and RSVP fast.
+- The couple and their families, who want a memorable, on-brand invitation.
+
+## What's been implemented (2026-11-17)
+- Loader. Intro: sky, falling suitcase with bounce and dust, buckles unlocking, 3D lid, light and petals, passport rising, cover opening by tap or swipe, stamp press with ink and particles, then the transition into the journey. Skip-intro and mute buttons.
+- Hero with masked line reveal, a tilting 3D emblem arch and a city marquee.
+- California: two city panels for Rohan and Surabhi, a scrubbed route map converging on San Jose, the first-meeting scene with characters walking in, and a montage where musical notes turn into the emblem.
+- Four boarding interludes: split-flap board, announcement card, big plane on a MotionPath, parting clouds.
+- Four destination reveals: the emblem window expands into the landmark (Lucknow glides through the arch into Bara Imambara), flowers bloom, a pattern draws itself and the stamp presses.
+- Nine event scenes, each with its own effect, an unfolding invitation card and TBA placeholders. Wedding climax scene with the couple in wedding attire.
+- Passport with page-turn flipping, the stamp collection and a "go to destination" action. Journey map, route transition when jumping between stops, dock navigation, calm (reduced-motion) mode, replay.
+- Static RSVP boarding pass with check-in disabled. Closing scene with a musical flourish.
+
+## Backlog
+- P0: Real event details (date, time, venue, address, dress code, map links) in `wedding.js`.
+- P1: Working RSVP (backend, validation, CONFIRMED stamp, plane, confetti), printable boarding pass, guest-specific invitations and guest counts.
+- P1: Optional licensed music file; a better transparent version of the plane image.
+- P2: React Three Fiber suitcase and passport, rigged or Lottie character animation, add to calendar, Hindi and Gujarati language toggle.
+
+## Next tasks
+- Collect the real event details, then build the RSVP backend.
