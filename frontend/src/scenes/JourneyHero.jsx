@@ -24,7 +24,8 @@ const Marquee = () => (
 );
 
 export default function JourneyHero() {
-  const { travelTo } = useJourney();
+  const { travelTo, stage } = useJourney();
+  const on = stage === 'journey';
   const ref = useRef(null);
   const mx = useMotionValue(0); const my = useMotionValue(0);
   const rx = useSpring(useTransform(my, [-0.5, 0.5], [8, -8]), { stiffness: 80, damping: 15 });
@@ -45,8 +46,8 @@ export default function JourneyHero() {
       <div className="relative mx-auto grid min-h-[100svh] max-w-7xl items-center gap-12 px-6 pb-16 pt-28 sm:px-10 lg:grid-cols-[1.1fr_.9fr]">
         <div className="relative z-10">
           <Kicker className="text-[#8C4F50]">सुर · An invitation in flight</Kicker>
-          <MaskedLines onLoad lines={COUPLE.tagline} className="mt-6 font-regal text-4xl sm:text-5xl lg:text-6xl leading-[1.04] text-[#3B1F2B]" lineClass="[&:nth-child(1)]:text-[#8C4F50]" delay={0.3} testid="hero-tagline" />
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2, duration: 1 }}>
+          <MaskedLines onLoad active={on} lines={COUPLE.tagline} className="mt-6 font-regal text-4xl sm:text-5xl lg:text-6xl leading-[1.04] text-[#3B1F2B]" lineClass="[&:nth-child(1)]:text-[#8C4F50]" delay={0.05} testid="hero-tagline" />
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={on ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }} transition={{ delay: on ? 0.45 : 0, duration: 0.8 }}>
             <Ornament className="mt-8 w-48" />
             <p className="mt-5 font-serif-c text-xl sm:text-2xl italic text-[#5a2f33]">{COUPLE.secondary}</p>
             <p className="mt-6 font-script text-5xl sm:text-6xl text-[#8C4F50]" data-testid="hero-couple-names">{COUPLE.short}</p>
@@ -59,7 +60,7 @@ export default function JourneyHero() {
         </div>
 
         <motion.div style={{ y }} className="relative mx-auto w-full max-w-[460px]" onMouseMove={onMove} onMouseLeave={() => { mx.set(0); my.set(0); }}>
-          <motion.div style={{ rotateX: rx, rotateY: ry, transformPerspective: 1000 }} initial={{ opacity: 0, scale: 0.9, y: 40 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ delay: 0.5, duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+          <motion.div style={{ rotateX: rx, rotateY: ry, transformPerspective: 1000 }} initial={{ opacity: 0, scale: 0.9, y: 40 }} animate={on ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.9, y: 40 }} transition={{ delay: on ? 0.1 : 0, duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
             className="relative">
             <div className="arch-border absolute -inset-3 border border-[#D9A34B]/70" />
             <div className="arch-border absolute -inset-6 border border-[#D9A34B]/30" />

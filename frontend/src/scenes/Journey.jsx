@@ -1,10 +1,9 @@
 import { useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { useJourney } from '@/context/JourneyContext';
-import { setLenis, scrollToId } from '@/lib/scroll';
+import { setLenis, getLenis, scrollToId } from '@/lib/scroll';
 import { DESTINATIONS } from '@/data/wedding';
 import { FlightLayer } from '@/components/flight/FlightLayer';
 import { FlightInterlude } from '@/components/flight/FlightInterlude';
@@ -21,7 +20,8 @@ import ClosingScene from '@/scenes/ClosingScene';
 
 export default function Journey() {
   const ref = useRef(null);
-  const { reduced, pending, clearPending } = useJourney();
+  const { stage, reduced, pending, clearPending } = useJourney();
+  const active = stage === 'journey';
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -35,6 +35,14 @@ export default function Journey() {
     return () => { gsap.ticker.remove(tick); lenis.destroy(); setLenis(null); };
   }, [reduced]);
 
+  // Pre-mounted behind the intro: hold at the top and frozen until the guest enters.
+  useEffect(() => {
+    const lenis = getLenis();
+    if (active) { lenis?.start(); ScrollTrigger.refresh(); return; }
+    if (lenis) { lenis.scrollTo(0, { immediate: true, force: true }); lenis.stop(); }
+    window.scrollTo(0, 0);
+  }, [active, reduced]);
+
   useEffect(() => {
     const r = () => ScrollTrigger.refresh();
     const t1 = setTimeout(r, 700); const t2 = setTimeout(r, 2500);
@@ -44,13 +52,13 @@ export default function Journey() {
   }, []);
 
   useEffect(() => {
-    if (!pending) return undefined;
-    const t = setTimeout(() => { scrollToId(pending, { immediate: true }); clearPending(); }, 900);
+    if (!pending || !active) return undefined;
+    const t = setTimeout(() => { scrollToId(pending, { immediate: true }); clearPending(); }, 150);
     return () => clearTimeout(t);
-  }, [pending, clearPending]);
+  }, [pending, active, clearPending]);
 
   return (
-    <motion.main ref={ref} className="journey relative paper" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2 }} data-testid="journey-main">
+    <main ref={ref} className="journey relative paper" aria-hidden={!active} style={{ visibility: active ? 'visible' : 'hidden' }} data-testid="journey-main">
       {!reduced && <FlightLayer containerRef={ref} />}
       <JourneyHero />
       <CaliforniaScene />
@@ -67,6 +75,6 @@ export default function Journey() {
       <PassportCompleteScene />
       <RsvpScene />
       <ClosingScene />
-    </motion.main>
+    </main>
   );
 }

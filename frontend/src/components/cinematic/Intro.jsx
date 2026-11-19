@@ -95,7 +95,7 @@ export default function Intro({ onDone }) {
   };
   const enter = () => {
     if (phase === 'exit') return;
-    audio.sfx('whoosh'); setPhase('exit'); later(onDone, 1400);
+    audio.sfx('whoosh'); setPhase('exit'); onDone();
   };
 
   const caseTop = d.vh * 0.28 - d.W * 0.64;
@@ -109,8 +109,8 @@ export default function Intro({ onDone }) {
   const open = after(phase, 'open');
 
   return (
-    <motion.div className="fixed inset-0 z-[60] overflow-hidden" data-testid="intro-overlay"
-      animate={{ opacity: phase === 'exit' ? 0 : 1 }} transition={{ duration: 1.1, delay: phase === 'exit' ? 0.35 : 0 }}>
+    <motion.div className={`fixed inset-0 z-[60] overflow-hidden ${phase === 'exit' ? 'pointer-events-none' : ''}`} data-testid="intro-overlay"
+      exit={{ opacity: 0 }} transition={{ duration: 0.45, ease: 'easeOut' }}>
       <SkyBackdrop dusk={after(phase, 'cover')} />
 
       <motion.div className="floor" initial={{ opacity: 0, y: 60 }} animate={{ opacity: after(phase, 'fall') ? 1 : 0, y: after(phase, 'fall') ? 0 : 60 }} transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }} />
@@ -218,7 +218,7 @@ export default function Intro({ onDone }) {
         </button>
       </div>
       <div className="absolute right-4 top-4 sm:right-6 sm:top-6 z-10">
-        <button onClick={onDone} className="icon-chip !w-auto px-4 gap-2 text-xs font-semibold tracking-wider" data-testid="skip-intro-button">
+        <button onClick={() => { setPhase('exit'); onDone(); }} className="icon-chip !w-auto px-4 gap-2 text-xs font-semibold tracking-wider" data-testid="skip-intro-button">
           Skip intro <FastForward size={14} />
         </button>
       </div>

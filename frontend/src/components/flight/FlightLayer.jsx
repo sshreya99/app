@@ -3,14 +3,28 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { PlaneTop } from '@/components/flight/PlaneTop';
 
+// Catmull-Rom route through the waypoints. Returns the SVG path plus evenly spaced samples computed
+// with plain bezier maths (no SVG geometry queries, so it stays cheap on a very long page).
 const catmull = (p) => {
-  if (p.length < 2) return '';
+  if (p.length < 2) return { d: '', samples: [], total: 0 };
   let d = `M${p[0].x},${p[0].y}`;
+  const samples = [{ x: p[0].x, y: p[0].y, l: 0 }]; let l = 0;
   for (let i = 0; i < p.length - 1; i++) {
     const p0 = p[i - 1] || p[i]; const p1 = p[i]; const p2 = p[i + 1]; const p3 = p[i + 2] || p2;
-    d += ` C${p1.x + (p2.x - p0.x) / 6},${p1.y + (p2.y - p0.y) / 6} ${p2.x - (p3.x - p1.x) / 6},${p2.y - (p3.y - p1.y) / 6} ${p2.x},${p2.y}`;
+    const c1 = { x: p1.x + (p2.x - p0.x) / 6, y: p1.y + (p2.y - p0.y) / 6 };
+    const c2 = { x: p2.x - (p3.x - p1.x) / 6, y: p2.y - (p3.y - p1.y) / 6 };
+    d += ` C${c1.x},${c1.y} ${c2.x},${c2.y} ${p2.x},${p2.y}`;
+    const steps = Math.min(300, Math.max(4, Math.ceil(Math.hypot(p2.x - p1.x, p2.y - p1.y) / 12) || 4));
+    for (let k = 1; k <= steps; k++) {
+      const t = k / steps; const u = 1 - t;
+      const x = u * u * u * p1.x + 3 * u * u * t * c1.x + 3 * u * t * t * c2.x + t * t * t * p2.x;
+      const y = u * u * u * p1.y + 3 * u * u * t * c1.y + 3 * u * t * t * c2.y + t * t * t * p2.y;
+      const prev = samples[samples.length - 1];
+      l += Math.hypot(x - prev.x, y - prev.y);
+      samples.push({ x, y, l });
+    }
   }
-  return d;
+  return { d, samples, total: l };
 };
 
 // Page-long flight route built from [data-wp] markers. The plane sits where the route crosses
@@ -37,13 +51,11 @@ export const FlightLayer = ({ containerRef }) => {
         return { x, y: r.top + window.scrollY - top };
       }).sort((a, b) => a.y - b.y);
       hides = [...cont.querySelectorAll('[data-plane-hide]')].map((el) => { const r = el.getBoundingClientRect(); return [r.top + window.scrollY - top, r.bottom + window.scrollY - top]; });
-      const d = catmull(pts);
-      if (!d) return;
-      [pathRef, glowRef, dotsRef].forEach((r) => r.current.setAttribute('d', d));
-      total = pathRef.current.getTotalLength();
+      const route = catmull(pts);
+      if (!route.d || !Number.isFinite(route.total)) return;
+      [pathRef, glowRef, dotsRef].forEach((r) => r.current.setAttribute('d', route.d));
+      samples = route.samples; total = route.total;
       [glowRef, dotsRef].forEach((r) => { r.current.style.strokeDasharray = `${total}`; });
-      const N = Math.max(2, Math.ceil(total / 10)); samples = [];
-      for (let i = 0; i <= N; i++) { const l = (i / N) * total; const pt = pathRef.current.getPointAtLength(l); samples.push({ x: pt.x, y: pt.y, l }); }
     };
 
     const update = () => {

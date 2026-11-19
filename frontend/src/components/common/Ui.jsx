@@ -3,12 +3,12 @@ import { motion } from 'framer-motion';
 const EASE = [0.22, 1, 0.36, 1];
 
 // Masked line-by-line reveal. Observer sits on the unclipped wrapper.
-export const MaskedLines = ({ lines, className = '', lineClass = '', delay = 0, onLoad = false, testid }) => (
+export const MaskedLines = ({ lines, className = '', lineClass = '', delay = 0, onLoad = false, active = true, testid }) => (
   <motion.div
     className={className}
     data-testid={testid}
     initial="hide"
-    {...(onLoad ? { animate: 'show' } : { whileInView: 'show', viewport: { once: true, amount: 0.1 } })}
+    {...(onLoad ? { animate: active ? 'show' : 'hide' } : { whileInView: 'show', viewport: { once: true, amount: 0.1 } })}
   >
     {lines.map((l, i) => (
       <span key={i} className="block overflow-hidden pb-[0.1em] -mb-[0.06em]">

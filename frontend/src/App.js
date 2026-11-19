@@ -4,7 +4,7 @@ import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { JourneyContext } from '@/context/JourneyContext';
 import { audio } from '@/lib/audio';
 import { scrollToId } from '@/lib/scroll';
-import { STAMPS } from '@/data/wedding';
+import { STAMPS, IMG } from '@/data/wedding';
 import Loader from '@/components/cinematic/Loader';
 import Intro from '@/components/cinematic/Intro';
 import Journey from '@/scenes/Journey';
@@ -30,6 +30,23 @@ export default function App() {
   useEffect(() => { localStorage.setItem('soor-stamps', JSON.stringify(stamps)); }, [stamps]);
   useEffect(() => { localStorage.setItem('soor-reduced', JSON.stringify(reduced)); document.documentElement.classList.toggle('calm', reduced); }, [reduced]);
 
+  // The journey is mounted behind the loader/intro so entering it is instant; lock scrolling until then.
+  useEffect(() => { document.documentElement.style.overflow = stage === 'journey' ? '' : 'hidden'; }, [stage]);
+
+  // Warm every illustration in the background (one at a time) so no scene waits on the network.
+  useEffect(() => {
+    if (stage === 'loading') return undefined;
+    let alive = true;
+    (async () => {
+      for (const src of Object.values(IMG)) {
+        if (!alive) return;
+        const i = new Image(); i.src = src;
+        try { await i.decode(); } catch { /* ignore */ }
+      }
+    })();
+    return () => { alive = false; };
+  }, [stage === 'loading']); // eslint-disable-line react-hooks/exhaustive-deps
+
   const collect = useCallback((id) => {
     if (stampsRef.current.includes(id)) return;
     stampsRef.current = [...stampsRef.current, id];
@@ -43,7 +60,7 @@ export default function App() {
   }, []);
 
   const finishIntro = useCallback(() => { localStorage.setItem('soor-intro-seen', '1'); setStage('journey'); }, []);
-  const replayIntro = useCallback(() => { setPanel(null); window.scrollTo(0, 0); setStage('intro'); }, []);
+  const replayIntro = useCallback(() => { setPanel(null); setStage('intro'); }, []);
   const clearPending = useCallback(() => setPending(null), []);
 
   const travelTo = useCallback((id, label) => {
@@ -64,9 +81,11 @@ export default function App() {
     <JourneyContext.Provider value={ctx}>
       <MotionConfig reducedMotion={reduced ? 'always' : 'never'}>
         <div className="grain min-h-screen" data-testid="soor-app">
-          <AnimatePresence>{stage === 'loading' && <Loader key="loader" onDone={() => setStage('intro')} />}</AnimatePresence>
-          {stage === 'intro' && <Intro onDone={finishIntro} />}
-          {stage === 'journey' && <Journey />}
+          <AnimatePresence>
+            {stage === 'loading' && <Loader key="loader" onDone={() => setStage('intro')} />}
+            {stage === 'intro' && <Intro key="intro" onDone={finishIntro} />}
+          </AnimatePresence>
+          <Journey />
           {stage === 'journey' && <Dock />}
           <PassportDrawer open={panel === 'passport'} onClose={() => setPanel(null)} />
           <JourneyMap open={panel === 'map'} onClose={() => setPanel(null)} />

@@ -36,3 +36,13 @@ User choices: event details stay as editable placeholders; RSVP is static for no
 
 ## Next tasks
 - Collect the real event details, then build the RSVP backend.
+
+## Update — Instant journey entry (Jul 2026)
+- Root cause of the long blank screen after "Enter the Journey": the flight-route builder (`FlightLayer`) sampled the page-long SVG path with thousands of `getPointAtLength` calls, freezing the main thread while the journey mounted; on top of that the intro waited 1.4s and the journey faded in over 1.2s with delayed hero animations.
+- Fixes: route samples now computed with plain bezier maths; `Journey` is pre-mounted (hidden, scroll-locked, Lenis stopped) behind the loader/intro and revealed with a 0.45s crossfade the moment the guest clicks Enter/Skip; hero entrance starts immediately; all illustrations are warmed in the background after the loader so later scenes do not wait on the network.
+- Verified with browser automation: enter, skip, jump-to-itinerary, replay intro, scrolling.
+
+## Backlog
+- P0: RSVP boarding-pass backend (Phase 2)
+- P1: Real dates/venues in `src/data/wedding.js`; audio autoplay/quality review
+- P2: Couple's RSVP dashboard
