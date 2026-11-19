@@ -69,7 +69,7 @@ export default function Journey() {
         <div key={d.id}>
           <FlightInterlude id={`flight-${d.id}`} flight={d.flight} />
           <DestinationScene dest={d} />
-          {d.id === 'lucknow' && <WeddingScene />}
+          {d.id === 'baraat' && <WeddingScene />}
         </div>
       ))}
       <PassportCompleteScene />

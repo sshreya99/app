@@ -54,7 +54,7 @@ export default function JourneyHero() {
             <p className="mt-2 font-mono-p text-sm tracking-[0.3em] text-[#5a2f33]" data-testid="hero-date">{COUPLE.dateShort} · LUCKNOW</p>
             <div className="mt-10 flex flex-wrap gap-4">
               <FoilButton onClick={() => travelTo('california', 'California')} testid="hero-begin-story-button">Begin the story <ArrowDown size={16} /></FoilButton>
-              <GhostButton onClick={() => travelTo('vadodara-events', 'The itinerary')} testid="hero-itinerary-button"><CalendarHeart size={16} /> Jump to itinerary</GhostButton>
+              <GhostButton onClick={() => travelTo('lucknow-events', 'The itinerary')} testid="hero-itinerary-button"><CalendarHeart size={16} /> Jump to itinerary</GhostButton>
             </div>
           </motion.div>
         </div>

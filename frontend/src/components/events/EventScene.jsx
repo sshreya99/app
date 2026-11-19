@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { CalendarDays, Clock, MapPin, Shirt, Navigation } from 'lucide-react';
-import { TBA } from '@/data/wedding';
 import { Petals } from '@/components/cinematic/Petals';
 import { Kicker } from '@/components/common/Ui';
 
@@ -46,12 +45,12 @@ const DOOR_T = { duration: 1.3, delay: 0.35, ease: [0.6, 0.05, 0.2, 1] };
 const DOOR_L = { hide: { rotateY: 0, opacity: 1 }, show: { rotateY: -105, opacity: 0, transition: DOOR_T } };
 const DOOR_R = { hide: { rotateY: 0, opacity: 1 }, show: { rotateY: 105, opacity: 0, transition: DOOR_T } };
 
-const Row = ({ icon: Icon, k, v, testid }) => (
-  <div className="flex gap-3" data-testid={testid}>
+const Row = ({ icon: Icon, k, v, testid, wide }) => (
+  <div className={`flex gap-3 ${wide ? 'sm:col-span-2' : ''}`} data-testid={testid}>
     <Icon size={16} className="mt-1 shrink-0 text-[#B96763]" />
     <div>
       <p className="font-regal text-[10px] tracking-[0.25em] text-[#8C4F50]">{k}</p>
-      <p className={v === TBA ? 'font-serif-c italic text-lg text-[#5a2f33] underline decoration-dashed decoration-[#D9A34B] underline-offset-4' : 'font-serif-c text-lg font-semibold text-[#3B1F2B]'}>{v}</p>
+      <p className="font-serif-c text-lg font-semibold leading-snug text-[#3B1F2B]">{v}</p>
     </div>
   </div>
 );
@@ -79,20 +78,33 @@ export const EventScene = ({ ev, index, city }) => {
             <div className="absolute inset-2 rounded-xl border border-[#D9A34B]/40 pointer-events-none" />
             <div className="grid gap-5 sm:grid-cols-2">
               <Row icon={CalendarDays} k="DATE" v={ev.date} testid={`${base}-date`} />
-              <Row icon={Clock} k="TIME" v={ev.time} testid={`${base}-time`} />
-              <Row icon={MapPin} k="VENUE" v={ev.venue} testid={`${base}-venue`} />
-              <Row icon={Shirt} k="DRESS CODE" v={ev.dress} testid={`${base}-dress`} />
+              {ev.schedule ? (
+                <Row icon={MapPin} k="VENUE" v={ev.venue} testid={`${base}-venue`} />
+              ) : (
+                <>
+                  <Row icon={Clock} k="TIME" v={ev.time} testid={`${base}-time`} />
+                  <Row icon={MapPin} k="VENUE" v={ev.venue} testid={`${base}-venue`} wide={!ev.dress} />
+                </>
+              )}
+              {ev.dress && <Row icon={Shirt} k="DRESS CODE" v={ev.dress} testid={`${base}-dress`} wide={!!ev.schedule} />}
             </div>
+            {ev.schedule && (
+              <ol className="mt-5 border-t border-dashed border-[#D9A34B]/60 pt-4" data-testid={`${base}-schedule`}>
+                {ev.schedule.map((s) => (
+                  <li key={s.label} className="flex items-baseline gap-4 py-1.5">
+                    <span className="w-24 shrink-0 font-mono-p text-sm tracking-wide text-[#8C4F50]">{s.time}</span>
+                    <span className="h-1.5 w-1.5 shrink-0 -translate-y-0.5 rounded-full bg-[#D9A34B]" />
+                    <span className="font-serif-c text-xl font-semibold text-[#3B1F2B]">{s.label}</span>
+                  </li>
+                ))}
+              </ol>
+            )}
             <motion.div initial={false} animate={{ height: open ? 'auto' : 0, opacity: open ? 1 : 0 }} className="overflow-hidden">
               <div className="pt-5"><Row icon={Navigation} k="ADDRESS" v={ev.address} testid={`${base}-address`} /></div>
             </motion.div>
             <div className="mt-6 flex flex-wrap gap-3">
               <button onClick={() => setOpen(!open)} className="ghost-btn !py-2.5 !px-4" data-testid={`${base}-details-toggle`}>{open ? 'Fold invitation' : 'Unfold invitation'}</button>
-              {ev.mapUrl ? (
-                <a href={ev.mapUrl} target="_blank" rel="noreferrer" className="ghost-btn !py-2.5 !px-4" data-testid={`${base}-directions`}>Directions</a>
-              ) : (
-                <span className="inline-flex items-center rounded-full px-4 py-2.5 text-xs font-semibold tracking-wider text-[#5a2f33] ring-1 ring-dashed ring-[#8C4F50]/30" data-testid={`${base}-directions-soon`}>Directions coming soon</span>
-              )}
+              <a href={ev.mapUrl} target="_blank" rel="noreferrer" className="ghost-btn !py-2.5 !px-4" data-testid={`${base}-directions`}>Directions</a>
             </div>
           </div>
           <motion.div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-1/2 rounded-l-2xl leather stitch" style={{ transformOrigin: 'left center' }} variants={DOOR_L} />

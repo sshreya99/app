@@ -59,8 +59,8 @@ export const PassportDrawer = ({ open, onClose }) => {
   const onGo = (s) => travelTo(s.section, s.title);
   const pages = [
     <InsideCover key="a" />, <IdentityPage key="b" />,
-    <StampPage key="c" ids={['sf', 'la', 'sj', 'vadodara']} title="VISAS · I" onGo={onGo} />,
-    <StampPage key="d" ids={['lucknow', 'reception', 'rajahmundry']} title="VISAS · II" onGo={onGo} />,
+    <StampPage key="c" ids={['sf', 'la', 'sj', 'lucknow']} title="VISAS · I" onGo={onGo} />,
+    <StampPage key="d" ids={['vadodara', 'wedding', 'reception', 'rajahmundry']} title="VISAS · II" onGo={onGo} />,
     <NotesPage key="e" />, <Back key="f" />,
   ];
   const last = pages.length / 2 - 1;

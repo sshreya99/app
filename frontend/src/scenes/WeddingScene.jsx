@@ -39,7 +39,7 @@ export default function WeddingScene() {
             </svg>
             <div data-medal className="emblem-medallion relative mt-6 h-16 w-16 sm:h-20 sm:w-20"><img src={IMG.logo} alt="SOOR emblem" className="h-full w-full rounded-full object-cover" /></div>
             <p data-wtext className="relative mt-4 font-script text-5xl sm:text-7xl text-[#FBE3A1] drop-shadow-[0_4px_12px_rgba(59,31,43,.6)]" data-testid="wedding-names">{COUPLE.short}</p>
-            <p data-wtext className="relative mt-2 font-regal text-base sm:text-xl tracking-[0.2em] text-[#FFF8F0]" data-testid="wedding-date">26 January 2027</p>
+            <p data-wtext className="relative mt-2 font-regal text-base sm:text-xl tracking-[0.2em] text-[#FFF8F0]" data-testid="wedding-date">{COUPLE.date}</p>
             <p data-wtext className="relative font-serif-c text-lg sm:text-2xl italic text-[#F6D6B5]">Lucknow, India</p>
           </div>
           <div className="absolute inset-x-0 bottom-0 flex justify-center">

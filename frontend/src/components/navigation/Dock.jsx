@@ -52,7 +52,7 @@ export const Dock = () => {
         <div className="flex items-center gap-0.5 sm:gap-1 rounded-full bg-[#3B1F2B]/75 px-2 py-1 sm:px-3 backdrop-blur-xl ring-1 ring-[#D9A34B]/50 shadow-[0_20px_50px_-15px_rgba(59,31,43,.8)]">
           <Item icon={BookOpen} label="Passport" testid="dock-passport-button" onClick={() => setPanel('passport')} active={panel === 'passport'} badge={`${stamps.length}/${STAMPS.length}`} />
           <Item icon={Map} label="Map" testid="dock-map-button" onClick={() => setPanel('map')} active={panel === 'map'} />
-          <Item icon={CalendarHeart} label="Itinerary" testid="dock-itinerary-button" onClick={() => travelTo('vadodara-events', 'Vadodara')} />
+          <Item icon={CalendarHeart} label="Itinerary" testid="dock-itinerary-button" onClick={() => travelTo('lucknow-events', 'The itinerary')} />
           <Item icon={Ticket} label="RSVP" testid="dock-rsvp-button" onClick={() => travelTo('rsvp', 'Boarding')} />
           <span className="mx-0.5 sm:mx-1 h-6 w-px bg-[#D9A34B]/30" />
           <Item icon={Wind} label={reduced ? 'Calm on' : 'Calm'} testid="dock-reduce-motion-button" onClick={() => setReduced(!reduced)} active={reduced} />

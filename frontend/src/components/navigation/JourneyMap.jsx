@@ -4,7 +4,7 @@ import { X, Check } from 'lucide-react';
 import { MAP_STOPS, STAMPS } from '@/data/wedding';
 import { useJourney } from '@/context/JourneyContext';
 
-const ROUTE = 'M10 34 C 12 42, 14 47, 16 52 C 30 40, 50 30, 66 50 C 72 40, 76 34, 82 30 C 88 34, 90 38, 90 44 C 80 60, 70 66, 62 72 C 70 80, 78 80, 84 76';
+const ROUTE = 'M10 34 C 12 42, 14 47, 16 52 C 36 30, 62 22, 82 30 C 78 40, 72 46, 66 50 C 74 42, 84 40, 90 44 C 80 60, 70 66, 62 72 C 70 80, 78 80, 84 76';
 
 export const JourneyMap = ({ open, onClose }) => {
   const { travelTo, stamps } = useJourney();

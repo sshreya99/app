@@ -48,7 +48,7 @@ export const FlightInterlude = ({ id, flight }) => {
   useEffect(() => { gsap.set(ref.current.querySelector('[data-big-plane]'), { x: -300, y: window.innerHeight * 0.6 }); }, []);
 
   return (
-    <section ref={ref} id={id} className="relative h-[150svh] overflow-clip" data-testid={`flight-interlude-${flight.to.toLowerCase()}`} data-plane-hide>
+    <section ref={ref} id={id} className="relative h-[150svh] overflow-clip" data-testid={`flight-interlude-${id}`} data-plane-hide>
       <i className="wp" data-wp="l" style={{ top: '6%' }} /><i className="wp" data-wp="r" style={{ top: '94%' }} />
       <div className="absolute inset-0 bg-[linear-gradient(180deg,#F6D6B5_0%,#F5BFA6_40%,#E9A098_75%,#B96763_100%)]" />
       <div data-sky-tint className="absolute inset-0 bg-[linear-gradient(180deg,transparent,#783F54)] opacity-0" />
@@ -63,7 +63,7 @@ export const FlightInterlude = ({ id, flight }) => {
           <motion.div initial={{ y: 80, opacity: 0, rotateX: -25 }} whileInView={{ y: 0, opacity: 1, rotateX: 0 }} viewport={{ once: true, amount: 0.3 }}
             onViewportEnter={() => { if (!seen) { setSeen(true); audio.sfx('chime'); } }}
             transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }} style={{ transformPerspective: 900 }}
-            className="card-paper ticket-notch w-full max-w-xl rounded-3xl p-6 sm:p-8 shadow-[0_40px_80px_-30px_rgba(59,31,43,.6)] ring-1 ring-[#D9A34B]/50" data-testid={`boarding-announcement-${flight.to.toLowerCase()}`}>
+            className="card-paper ticket-notch w-full max-w-xl rounded-3xl p-6 sm:p-8 shadow-[0_40px_80px_-30px_rgba(59,31,43,.6)] ring-1 ring-[#D9A34B]/50" data-testid={`boarding-announcement-${id}`}>
             <div className="flex items-center justify-between font-mono-p text-[11px] tracking-[0.2em] text-[#8C4F50]">
               <span>BOARDING ANNOUNCEMENT</span><span>{flight.code}</span>
             </div>
