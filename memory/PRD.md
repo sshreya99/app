@@ -53,3 +53,15 @@ User choices: event details stay as editable placeholders; RSVP is static for no
 - Closing emblem uses `.emblem-medallion.thin` (2px gold ring).
 - Removed landmark names and the "Illustrated city landmark — not the event venue." line from destination titles; also dropped "by the Godavari"/"by the river" wording.
 - Tested by testing agent: /app/test_reports/iteration_1.json (frontend 100%).
+
+## Update — Real event details (Jul 2026)
+- All "To be announced" placeholders replaced with real dates, times and venues in `src/data/wedding.js` (`VENUES`, `D`, `ev()` helper). Dress codes not supplied yet: the row is hidden until `dress: '...'` is added to an event.
+- New chronological order: Lucknow bride side (22–23 Jan, B-226 Rajajipuram) -> Vadodara groom side (23 Jan, Embe Opulence) -> baraat flight -> Lucknow together (25 Jan Carnival, Ring & Sangeet; 26 Jan wedding card with Baarat/Varmala/Wedding schedule, The Centrum) -> Vadodara reception (30 Jan, Sahajanand) -> Rajahmundry reception (5 Feb, Surya Gardens).
+- New 8th passport stamp `wedding` (section `baraat`); map route and passport pages updated; cards support a `schedule` list; Directions buttons open a Google Maps search for the venue.
+- New illustrations: tilak, devi poojan, ganesh sthapana, ring & sangeet, baraat.
+- Tested: /app/test_reports/iteration_2.json (frontend 100%).
+
+## Backlog
+- P0: RSVP boarding-pass backend
+- P1: Dress codes per event; exact map pins for venues; audio autoplay/quality review
+- P2: Couple's RSVP dashboard

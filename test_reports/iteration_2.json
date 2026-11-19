@@ -1,0 +1,37 @@
+{
+  "summary": "Frontend-only retest of SOOR cinematic wedding invitation after content refresh (replacing all 'To be announced' placeholders and reordering with Lucknow bride-side events first). All 13 event cards, 5 flight interludes, 6 destination/wedding sections, passport flow, map modal, itinerary buttons and mobile rendering verified. No console errors. No regressions.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "verified": [
+    "Section order down the page is exactly: destination-lucknow (12340) -> destination-vadodara (20876) -> destination-baraat (29411) -> wedding-scene (34540) -> destination-vadodara-reception (40205) -> destination-rajahmundry (46061). Each preceded by its flight-interlude-flight-{lucknow|vadodara|baraat|vadodara-reception|rajahmundry}.",
+    "All 13 event cards present with correct date/time/venue per spec (event-tilak, event-devi-poojan, event-tel-poojan, event-lucknow-mehndi, event-ganesh-sthapana, event-mosadu, event-vadodara-haldi, event-garba, event-carnival, event-ring-sangeet, event-wedding-ceremony, event-vadodara-reception, event-rajahmundry-reception).",
+    "event-vadodara-haldi shows a schedule containing '11:30 AM Haldi' and '12:30 PM Lunch'. event-wedding-ceremony shows a schedule with '12:30 PM Baarat', '4:30 PM Varmala', '6:00 PM Wedding'.",
+    "Cards with a schedule list intentionally hide the single `${id}-time` label and show `${id}-schedule` instead — spec compliant.",
+    "All event images loaded (naturalWidth > 0), including new assets tilak_scene, devi_poojan_scene, ganesh_scene, ring_sangeet_scene, and baraat_scene as destination background.",
+    "Every card's Directions link is <a href=\"https://www.google.com/maps/search/?api=1&query=...\" target=\"_blank\">.",
+    "After clicking `${id}-details-toggle`, `${id}-address` renders with the full venue+address string.",
+    "Page-wide text contains no 'To be announced' and no 'Directions coming soon'. No DRESS CODE row is rendered (the only [data-testid*=dress] hits are 'event-*-address' testids matching the substring 'dress' inside 'address' — false positive).",
+    "Passport: dock badge reads '8/8' after full scroll. PassportCompleteScene text contains '8 of 8 destinations collected.' Passport drawer has 3 spreads; the center visa spread shows all 8 stamps (4 per page × 2 facing pages).",
+    "Journey map (dock-map-button) renders all 7 stops: map-stop-california, -meeting, -lucknow, -vadodara, -baraat, -vadodara-reception, -rajahmundry. Clicking map-stop-baraat scrolls destination-baraat to top (bounding top = 0).",
+    "hero-itinerary-button and dock-itinerary-button both scroll #lucknow-events to viewport top.",
+    "Mobile 390x844: 0px horizontal overflow at initial load and during full scroll; event cards and schedule lists are readable.",
+    "0 console errors across desktop and mobile runs."
+  ],
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Passport drawer pages do not have per-page data-testids (only .passport-page class). Adding data-testid=\"passport-page-{n}\" would make automation deterministic but is not a bug.",
+    "Cards with a `schedule` array intentionally omit the plain `${id}-time` field — testers should use `${id}-schedule` for those. Behavior matches spec; worth documenting in testids guide."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A", "frontend": "100%"},
+  "test_credentials": "N/A",
+  "seed_data_creation": "none",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Entry flow: wait for [data-testid=skip-intro-button] to be visible (~1.5s after goto), click it, wait ~2s for Journey to mount (journey-hero becomes visible). Do a full-page scroll in steps of ~400–500px with ~200ms waits so the 280svh pinned destination scrubs collect all 8 stamps. Cards with multi-time events (event-vadodara-haldi, event-wedding-ceremony) show `${id}-schedule` instead of `${id}-time`. Mobile 390x844 has 0 horizontal overflow."
+}
