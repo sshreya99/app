@@ -46,3 +46,10 @@ User choices: event details stay as editable placeholders; RSVP is static for no
 - P0: RSVP boarding-pass backend (Phase 2)
 - P1: Real dates/venues in `src/data/wedding.js`; audio autoplay/quality review
 - P2: Couple's RSVP dashboard
+
+## Update — Cutouts, new logo, copy cleanup (Jul 2026)
+- Character cutouts (`groom_casual`, `couple_wedding`): removed baked-in checkerboard/white patches in gaps between arms/legs and smoothed the checker showing through the bride's veil. Assets are cache-busted via `?v=2` in `data/wedding.js`.
+- New user-supplied cream round SOOR logo (extracted from an 1182px screenshot) replaces `soor_logo.webp` everywhere; hero shows it un-cropped; destination `logoFocus` points re-mapped.
+- Closing emblem uses `.emblem-medallion.thin` (2px gold ring).
+- Removed landmark names and the "Illustrated city landmark — not the event venue." line from destination titles; also dropped "by the Godavari"/"by the river" wording.
+- Tested by testing agent: /app/test_reports/iteration_1.json (frontend 100%).

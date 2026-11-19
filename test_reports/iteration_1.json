@@ -1,0 +1,32 @@
+{
+  "summary": "Frontend-only cinematic SOOR wedding invitation tested end-to-end on Desktop (1920x800) and Mobile (390x844). All 4 user-reported bugs are resolved and regressions pass. No backend involved.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "verified_fixes": [
+    "Instant journey after Enter: clicking skip-intro-button makes [data-testid=journey-hero] visible within 0.17s. Full flow (begin -> unlock -> passport-cover -> enter-journey) also reaches journey-hero promptly.",
+    "Scroll-lock during intro: mouse wheel during intro keeps window.scrollY at 0; after reaching 'journey' stage, wheel scrolls normally.",
+    "New cream SOOR logo everywhere: [data-testid=hero-soor-emblem] and [data-testid=closing-emblem] both load /assets/soor_logo.webp?v=2 with naturalWidth=1000.",
+    "Closing emblem is thin: class contains 'thin', computed padding is 2px.",
+    "Destination copy cleaned: body.innerText contains none of 'Laxmi Vilas', 'Godavari', 'Rumi Darwaza', 'Imambara', 'not the event venue', 'Illustrated city landmark'. All four destination sections (destination-vadodara, destination-lucknow, destination-vadodara-reception, destination-rajahmundry) render with only city + state/kicker.",
+    "Cutout transparency: all 2 groom_casual probe pixels (287,660) & (80,690) are rgba(0,0,0,0); all 4 couple_wedding probes (70,586),(273,614),(290,745),(262,937) are rgba(0,0,0,0) — no checkerboard/white background remnants. Visual spot-check of California scene and closing couple confirms clean cutouts.",
+    "Regression: scrolling through full 37686px journey works; dock buttons dock-passport-button, dock-map-button, dock-replay-intro-button render and function; replay returns to scrollY=0 and shows the intro overlay; re-entering via skip re-enables scrolling.",
+    "No console errors during load or full scroll on Desktop or Mobile."
+  ],
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Minor: Journey DOM element (data-testid=journey-hero) remains in DOM with visibility hidden while stage!=='journey'. This is intentional per /app/frontend/src/scenes/Journey.jsx, but automated tests that check for presence (not visibility) could be misled. Not a bug.",
+    "Intro.jsx uses exit animation via AnimatePresence, so [data-testid=intro-overlay] may briefly linger (<~500ms) after the stage switches to 'journey'. Doesn't affect UX."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A", "frontend": "100%"},
+  "test_credentials": "N/A",
+  "seed_data_creation": "none",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Frontend is a single ~37,686px scrollable page gated by a loader + intro overlay. Use [data-testid=skip-intro-button] to bypass intro. Journey hero is kept in DOM but visibility:hidden until stage='journey'; use state='visible' in wait_for_selector. Image assets are versioned via ?v=2."
+}
