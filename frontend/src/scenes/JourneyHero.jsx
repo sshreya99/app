@@ -64,9 +64,9 @@ export default function JourneyHero() {
             className="relative">
             <div className="arch-border absolute -inset-3 border border-[#D9A34B]/70" />
             <div className="arch-border absolute -inset-6 border border-[#D9A34B]/30" />
-            <div className="arch-frame relative aspect-[4/5] shadow-[0_50px_100px_-40px_rgba(120,63,84,.8)]">
-              <motion.img style={{ scale }} src={IMG.logo} alt="SOOR emblem — Surabhi & Rohan" className="h-full w-full object-cover" data-testid="hero-soor-emblem" />
-              <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_60%,rgba(120,63,84,.35))]" />
+            <div className="arch-frame relative aspect-[4/5] bg-[#f8efe6] shadow-[0_50px_100px_-40px_rgba(120,63,84,.8)]">
+              <motion.img style={{ scale }} src={IMG.logo} alt="SOOR emblem — Surabhi & Rohan" className="h-full w-full object-contain" data-testid="hero-soor-emblem" />
+              <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_75%,rgba(120,63,84,.18))]" />
             </div>
             <motion.div className="absolute -left-6 top-10 h-16 w-10 bob" aria-hidden="true">
               <div className="mx-auto h-4 w-px bg-[#D9A34B]" />

@@ -27,7 +27,7 @@ export default function ClosingScene() {
             </motion.g>
           ))}
         </svg>
-        <motion.div initial={{ opacity: 0, scale: 0.6 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 1.2, delay: 0.6 }} className="emblem-medallion -mt-4 h-28 w-28 sm:h-36 sm:w-36">
+        <motion.div initial={{ opacity: 0, scale: 0.6 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 1.2, delay: 0.6 }} className="emblem-medallion thin -mt-4 h-28 w-28 sm:h-36 sm:w-36" data-testid="closing-emblem">
           <img src={IMG.logo} alt="SOOR emblem" className="h-full w-full rounded-full object-cover" />
         </motion.div>
         <MaskedLines lines={['Every journey has a destination.', 'Ours begins with forever.']} className="mt-10 font-serif-c text-3xl sm:text-5xl italic text-[#3B1F2B] leading-tight" delay={0.4} testid="closing-text" />

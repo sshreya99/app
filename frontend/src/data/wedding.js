@@ -1,6 +1,6 @@
 // Central, editable wedding content. Replace TBA values when details are confirmed.
 export const TBA = 'To be announced';
-const img = (n) => `/assets/${n}.webp`;
+const img = (n) => `/assets/${n}.webp?v=2`;
 
 export const IMG = {
   logo: img('soor_logo'), coupleRef: img('couple_ref'), groom: img('groom_casual'), bride: img('bride_casual'),
@@ -36,7 +36,7 @@ const ev = (id, name, image, note, extra = {}) => ({
 export const DESTINATIONS = [
   {
     id: 'vadodara', stampId: 'vadodara', city: 'Vadodara', state: 'Gujarat', chapter: 'Chapter III', kicker: 'Groom-side celebrations',
-    landmark: 'Laxmi Vilas Palace', reveal: 'palace', image: IMG.palace, logoFocus: '58% 46%', pattern: 'bandhani',
+    reveal: 'palace', image: IMG.palace, logoFocus: '60% 47%', pattern: 'bandhani',
     flight: { code: 'SOOR 2027', from: 'SJC', to: 'BDQ', fromCity: 'San Jose', toCity: 'Vadodara', lines: ['Across the oceans, toward home.', 'Destination: Vadodara, Gujarat.'] },
     events: [
       ev('mandap-muhurat', 'Mandap Muhurat', IMG.muhurat, 'An auspicious beginning beneath marigold torans and morning light.', { fx: 'diya' }),
@@ -47,7 +47,7 @@ export const DESTINATIONS = [
   },
   {
     id: 'lucknow', stampId: 'lucknow', city: 'Lucknow', state: 'Uttar Pradesh', chapter: 'Chapter IV', kicker: 'Bride-side celebrations & the wedding',
-    landmark: 'Rumi Darwaza & Bara Imambara', reveal: 'arch', image: IMG.rumi, image2: IMG.imambara, logoFocus: '33% 24%', pattern: 'chikankari',
+    reveal: 'arch', image: IMG.rumi, image2: IMG.imambara, logoFocus: '36% 27%', pattern: 'chikankari',
     flight: { code: 'SOOR 2027', from: 'BDQ', to: 'LKO', fromCity: 'Vadodara', toCity: 'Lucknow', lines: ['Flight SOOR 2027 now boarding.', 'Destination: Lucknow.'], note: 'The baraat takes to the skies.' },
     events: [
       ev('lucknow-mehndi', 'Mehndi', IMG.mehndi, 'Henna stories drawn one petal at a time.', { fx: 'henna' }),
@@ -57,15 +57,15 @@ export const DESTINATIONS = [
   },
   {
     id: 'vadodara-reception', stampId: 'reception', city: 'Vadodara', state: 'Gujarat', chapter: 'Chapter V', kicker: 'Reception',
-    landmark: 'Laxmi Vilas Palace by night', reveal: 'palace', image: IMG.palaceNight, logoFocus: '58% 46%', pattern: 'bandhani',
+    reveal: 'palace', image: IMG.palaceNight, logoFocus: '60% 47%', pattern: 'bandhani',
     flight: { code: 'SOOR 2027', from: 'LKO', to: 'BDQ', fromCity: 'Lucknow', toCity: 'Vadodara', lines: ['Flight SOOR 2027 departing.', 'Destination: Vadodara — the reception.'] },
     events: [ev('vadodara-reception', 'Reception', IMG.palaceNight, 'A royal evening to celebrate the newlyweds.', { fx: 'sparkle' })],
   },
   {
     id: 'rajahmundry', stampId: 'rajahmundry', city: 'Rajahmundry', state: 'Andhra Pradesh', chapter: 'Chapter VI', kicker: 'The final reception',
-    landmark: 'The Godavari', reveal: 'river', image: IMG.godavari, logoFocus: '80% 62%', pattern: 'kolam',
-    flight: { code: 'SOOR 2027', from: 'BDQ', to: 'RJA', fromCity: 'Vadodara', toCity: 'Rajahmundry', lines: ['Final boarding call.', 'Destination: Rajahmundry, by the Godavari.'] },
-    events: [ev('rajahmundry-reception', 'Reception', IMG.godavari, 'The closing celebration of a remarkable journey, by the river.', { fx: 'lamps' })],
+    reveal: 'river', image: IMG.godavari, logoFocus: '57% 72%', pattern: 'kolam',
+    flight: { code: 'SOOR 2027', from: 'BDQ', to: 'RJA', fromCity: 'Vadodara', toCity: 'Rajahmundry', lines: ['Final boarding call.', 'Destination: Rajahmundry, Andhra Pradesh.'] },
+    events: [ev('rajahmundry-reception', 'Reception', IMG.godavari, 'The closing celebration of a remarkable journey.', { fx: 'lamps' })],
   },
 ];
 

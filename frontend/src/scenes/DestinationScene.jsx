@@ -45,8 +45,8 @@ const Reveal = ({ dest }) => {
       <div className={`${reduced ? 'h-[100svh]' : 'sticky top-0 h-[100svh]'} relative overflow-hidden bg-[#F5BFA6]`}>
         <div className="absolute inset-0 bg-[linear-gradient(180deg,#E9A098,#F6D6B5)]" />
         <div data-window className="absolute inset-0 overflow-hidden">
-          <img data-land src={dest.image} alt={`Illustrated ${dest.landmark}, ${dest.city}`} className="absolute inset-0 h-full w-full object-cover" style={{ transformOrigin: arch ? '50% 58%' : '50% 50%' }} loading="lazy" />
-          {arch && <img data-land2 src={dest.image2} alt="Illustrated Bara Imambara, Lucknow" className="absolute inset-0 h-full w-full object-cover opacity-0" loading="lazy" />}
+          <img data-land src={dest.image} alt={`${dest.city} illustration`} className="absolute inset-0 h-full w-full object-cover" style={{ transformOrigin: arch ? '50% 58%' : '50% 50%' }} loading="lazy" />
+          {arch && <img data-land2 src={dest.image2} alt="Lucknow illustration" className="absolute inset-0 h-full w-full object-cover opacity-0" loading="lazy" />}
           <img data-logo src={IMG.logo} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: dest.logoFocus, transformOrigin: dest.logoFocus }} />
           <div data-sun className="absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_20%,rgba(255,226,150,.55),transparent)] mix-blend-screen opacity-0" />
           {dest.pattern === 'bandhani' && <div className="absolute inset-0 bandhani opacity-20 mix-blend-overlay" />}
@@ -68,8 +68,7 @@ const Reveal = ({ dest }) => {
             <div data-title className="text-[#FFF8F0]">
               <div className="overflow-hidden"><p className="font-regal text-[11px] sm:text-xs tracking-[0.35em] text-[#FBE3A1]">{dest.chapter} · {dest.kicker}</p></div>
               <div className="overflow-hidden"><h2 className="font-regal text-5xl sm:text-7xl lg:text-8xl leading-none tracking-wide" data-testid={`destination-title-${dest.id}`}>{dest.city}</h2></div>
-              <div className="overflow-hidden"><p className="mt-2 font-serif-c text-lg sm:text-2xl italic">{dest.state} · {dest.landmark}</p></div>
-              <div className="overflow-hidden"><p className="mt-1 text-xs text-[#F6D6B5]">Illustrated city landmark — not the event venue.</p></div>
+              <div className="overflow-hidden"><p className="mt-2 font-serif-c text-lg sm:text-2xl italic">{dest.state}</p></div>
             </div>
             <div data-stamp className="shrink-0"><Stamp stamp={stamp} size={110} className="drop-shadow-md sm:w-[150px] sm:h-[150px]" testid={`destination-stamp-${dest.id}`} /></div>
           </div>
