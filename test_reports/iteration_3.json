@@ -1,0 +1,38 @@
+{
+  "summary": "Frontend-only verification of SOOR cinematic wedding invitation after the big intro + three-mode journey rebuild. Walked through the full fresh-visit flow (welcome -> suitcase -> passport -> stamp -> selection -> pick groom) and the returning-visitor path via ?journey=groom with Skip Intro. Validated mode filtering for groom/bride/complete across sections, event cards, boarding cards, dock badge, map modal, switcher label, anchor preservation on mode switch, shared chapters, wedding emblem (logo + thin gold ring), reduced-motion, mobile overflow. All checks pass.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "verified": [
+    "Fresh visit with empty localStorage shows intro-logo-reveal, intro-wordmark (SOOR / सुर), intro-message 'Two hearts./One melody.', intro-subline and begin-journey-button. Logo <img> renders at ~117px inside the medallion. 0 horizontal overflow at 1920x1080.",
+    "Intro flow: begin-journey-button -> unlock-journey-button (invitation-arrived-text visible) -> passport-cover-button -> approved-stamp + enter-journey-button appear after stamping.",
+    "enter-journey-button turns the passport to the selection spread (journey-choice-heading 'Which Journey Brings You Here?'). journey-main is visibility:hidden while the choice is open. Spread layout: journey-choice-left (Complete) + journey-choice-right (Groom + Bride), all three journey-option-{groom|bride|complete} buttons receive clicks at their center (verified via elementFromPoint).",
+    "Picking journey-option-groom renders journey-stamp-groom on the card, intro-overlay is dismissed, main site becomes visible, localStorage.soor-journey='groom', URL becomes ?journey=groom and header shows ROHAN'S SIDE.",
+    "GROOM mode (?journey=groom + saved): #lucknow is absent; #vadodara, #baraat, #vadodara-reception, #rajahmundry present. Event cards present: event-ganesh-sthapana, event-mosadu, event-vadodara-haldi, event-garba, event-carnival, event-ring-sangeet, event-wedding-ceremony, event-vadodara-reception, event-rajahmundry-reception. Absent: event-tilak, event-devi-poojan, event-tel-poojan, event-lucknow-mehndi. First boarding card for flight-vadodara reads SJC San Jose -> BDQ Vadodara. Dock badge reads '0/7'.",
+    "BRIDE mode via header switch (journey-switch-button -> journey-switch-bride): no intro replay, label updates to SURABHI'S SIDE. Sections: #vadodara absent, #lucknow present (+baraat+vadodara-reception+rajahmundry). Events: tilak/devi-poojan/tel-poojan/lucknow-mehndi + carnival/ring-sangeet/wedding-ceremony present; all 4 groom-only absent. First boarding for flight-lucknow reads SJC -> LKO Lucknow. Dock badge total /7.",
+    "COMPLETE mode via header switch: label COMPLETE JOURNEY. All 5 destination sections present in order lucknow(12341) -> vadodara(20876) -> baraat(29411) -> vadodara-reception(40205) -> rajahmundry(46062). All 13 event cards present. Dock badge total /8.",
+    "Switching does NOT replay the intro and leaves no empty gap: document.scrollHeight == journey-main bottom (delta 0 in complete mode; scrollHeight 53415px).",
+    "Anchor preservation: scrolled to event-carnival (shared chapter) at viewport top ~200px, switched groom->bride, delta = 0.0 — the same shared element stays at the exact same viewport position after mode change.",
+    "Shared chapters present in every mode: journey-hero, wedding-scene, passport-complete-scene, rsvp-submit-button (disabled=true as spec), closing-scene.",
+    "Map modal (dock-map-button): journey-map-mode reads 'Viewing: The Complete Journey' in complete. map-city-california, map-city-sanjose, map-city-lucknow, map-city-vadodara, map-city-rajahmundry each exactly once (no duplicates). Complete route chips in order: california, meeting, lucknow, vadodara, baraat, vadodara-reception, rajahmundry (all 7).",
+    "Wedding emblem (scrolled through pinned wedding-scene): [data-testid=wedding-emblem] contains <img src=.../soor_logo.webp?v=2> rendered at 106.4px wide (>=60px) with computed padding '2px' — the thin gold ring is honored and the logo is visible, not a blank gold disc.",
+    "Mobile 390x844: 0 horizontal overflow across the full flow.",
+    "Returning visit with ?journey=groom + saved mode: skip-intro-button goes straight to the main site in that mode (header label ROHAN'S SIDE)."
+  ],
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Intro flakiness during automated testing on fresh visit: clicking begin-journey-button too early (within ~1.5s of first paint) sometimes does nothing — the component mounts, data-testid is queryable, but the click is absorbed. Adding a ~2.5s settle after the welcome screen appears fixes it. Possible cause: the intro-scrim overlays the FoilButton during the initial LogoReveal opacity animation and pointer-events don't gate until the animation settles. Not a user-visible bug but worth hardening (e.g., ensure the sky-phase welcome panel sets pointer-events:auto after the reveal, and that intro-scrim stays below the CTAs).",
+    "Non-blocking: GSAP emits 'target [object NodeList] not found' warnings on hero mount — a selector is being queried before its node is in the DOM; harmless but noisy."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A", "frontend": "100%"},
+  "test_credentials": "N/A",
+  "seed_data_creation": "none",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "To test the intro reliably: wait at least 2.5s after [data-testid=skip-intro-button] / [data-testid=begin-journey-button] become visible before clicking. Intermediate waits: unlock appears ~2.3s after Begin; passport-cover-button needs ~4s after Unlock to be openable; after click wait ~4s for approved-stamp + enter; after Enter the passport finishes turning in ~2s before the choice options accept clicks. Use force=True on all intro clicks. To reset: localStorage.clear() then reload. For returning-visitor tests use ?journey=groom|bride|complete in URL + saved localStorage; skip-intro-button jumps straight to the site and the header journey-switch-label shows the mode. Mode switching mid-session via dock JourneySwitch does NOT replay the intro and preserves scroll position of shared chapters."
+}

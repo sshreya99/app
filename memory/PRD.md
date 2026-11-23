@@ -65,3 +65,19 @@ User choices: event details stay as editable placeholders; RSVP is static for no
 - P0: RSVP boarding-pass backend
 - P1: Dress codes per event; exact map pins for venues; audio autoplay/quality review
 - P2: Couple's RSVP dashboard
+
+## Update — Cinematic opening + journey modes (Jul 2026)
+- Fix: wedding-scene medallion showed a blank gold disc (percentage padding resolved against the full-width parent). Now `.emblem-medallion.thin` (2px ring) with the logo visible.
+- Welcome screen redesigned as a layered painted world (`components/cinematic/IntroWorld.jsx`): sky painting, cloud sprites, Laxmi Vilas Palace + Rumi Darwaza/Bara Imambara silhouettes, flowering branches, birds, petals, SMIL plane with gold flourish trail, animated logo reveal. Copy: "SOOR — सुर / Two hearts. One melody. / A journey across skies, cities, and forever." Button "Begin Our Journey". Assets: `public/assets/intro_*.webp` (`INTRO_IMG`, preloaded by the loader).
+- Suitcase scene: palace terrace floor image, contact shadows, light pool, leather grain/sheen.
+- Passport: "Enter the Journey" now turns the identity leaf to a new spread "Which Journey Brings You Here?" (`components/passport/JourneyChoice.jsx`; two-page spread on desktop, single tall sheet on phones). Picking stamps the card and opens the site.
+- Journey modes `groom | bride | complete` (viewing preference only, never RSVP/invitation logic): `JOURNEY_MODES`, `isEventVisible`, `getJourney(mode)` in `data/wedding.js` are the single source for chapters, itinerary, flights (first flight departs SJC), map stops, stamps. State in `App.js` (`mode`, `setMode`, `journey`), persisted in localStorage `soor-journey` and `?journey=`.
+- Switching: header pill (`JourneySwitch` in Dock.jsx) and the passport drawer's "Change journey" spread. `Journey.jsx` refreshes ScrollTrigger/Lenis and restores the viewed section + offset; `FlightLayer` re-measures (uses offsetHeight so the page shrinks).
+- Map: one marker per city, route built from visible stops, ordered chapter chips. Stamp totals follow the mode (7 / 7 / 8).
+- Skip intro with no saved mode leads to the selection; Replay keeps the mode. Links to a chapter hidden in the current mode switch to Complete.
+- Tested: /app/test_reports/iteration_3.json (frontend 100%).
+
+## Backlog
+- P0: RSVP boarding-pass backend (kept separate from journey mode)
+- P1: Dress codes per event; exact map pins; audio autoplay/quality review
+- P2: Couple's RSVP dashboard; silence GSAP "target not found" warnings on hero mount
