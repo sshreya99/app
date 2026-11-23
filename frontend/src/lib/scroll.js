@@ -6,5 +6,5 @@ export const scrollToId = (id, opts = {}) => {
   const el = document.getElementById(id);
   if (!el) return;
   if (lenis) lenis.scrollTo(el, { offset: 0, ...opts });
-  else el.scrollIntoView({ behavior: opts.immediate ? 'auto' : 'smooth' });
+  else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + (opts.offset || 0), behavior: opts.immediate ? 'auto' : 'smooth' });
 };

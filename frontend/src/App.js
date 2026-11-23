@@ -4,7 +4,7 @@ import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { JourneyContext } from '@/context/JourneyContext';
 import { audio } from '@/lib/audio';
 import { scrollToId } from '@/lib/scroll';
-import { STAMPS, IMG } from '@/data/wedding';
+import { STAMPS, IMG, getJourney, isJourneyMode } from '@/data/wedding';
 import Loader from '@/components/cinematic/Loader';
 import Intro from '@/components/cinematic/Intro';
 import Journey from '@/scenes/Journey';
@@ -16,8 +16,19 @@ import { StampToast } from '@/components/passport/StampToast';
 
 const load = (k, f) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? f; } catch { return f; } };
 
+// Journey mode is a viewing preference: ?journey=groom|bride|complete, else the last choice, else ask.
+const initialMode = () => {
+  const q = new URLSearchParams(window.location.search).get('journey');
+  if (isJourneyMode(q)) return q;
+  const saved = localStorage.getItem('soor-journey');
+  return isJourneyMode(saved) ? saved : null;
+};
+
 export default function App() {
   const [stage, setStage] = useState('loading');
+  const [mode, setModeState] = useState(initialMode);
+  const journey = useMemo(() => getJourney(mode || 'complete'), [mode]);
+  const anchorRef = useRef(null);
   const [stamps, setStamps] = useState(() => (Array.isArray(load('soor-stamps', [])) ? load('soor-stamps', []) : []));
   const [muted, setMuted] = useState(false);
   const [reduced, setReduced] = useState(() => load('soor-reduced', window.matchMedia('(prefers-reduced-motion: reduce)').matches));
@@ -59,23 +70,43 @@ export default function App() {
     setMuted((m) => { const next = !m; audio.setMuted(next); if (!next) audio.startMusic(); return next; });
   }, []);
 
-  const finishIntro = useCallback(() => { localStorage.setItem('soor-intro-seen', '1'); setStage('journey'); }, []);
+  const setMode = useCallback((m) => {
+    if (!isJourneyMode(m)) return;
+    // Remember which section the guest is looking at so the page can stay there after chapters are filtered.
+    let cur = null;
+    document.querySelectorAll('[data-testid="journey-main"] section[id]').forEach((s) => { const top = s.getBoundingClientRect().top; if (top <= window.innerHeight * 0.5) cur = { id: s.id, offset: -top }; });
+    anchorRef.current = cur;
+    localStorage.setItem('soor-journey', m);
+    const url = new URL(window.location.href); url.searchParams.set('journey', m); window.history.replaceState(null, '', url);
+    setModeState(m);
+  }, []);
+
+  const finishIntro = useCallback((m) => {
+    localStorage.setItem('soor-intro-seen', '1');
+    if (m) setMode(m);
+    anchorRef.current = { id: 'welcome', offset: 0 };
+    const hash = window.location.hash.slice(1);
+    if (hash) setPending(hash);
+    setStage('journey');
+  }, [setMode]);
   const replayIntro = useCallback(() => { setPanel(null); setStage('intro'); }, []);
   const clearPending = useCallback(() => setPending(null), []);
 
   const travelTo = useCallback((id, label) => {
     setPanel(null);
     if (stage !== 'journey') { setPending(id); setStage('journey'); return; }
+    // A chapter that is filtered out of the current mode: show the complete journey rather than a dead link.
+    if (!journey.has(id) && journey.isChapter(id)) { setMode('complete'); anchorRef.current = { id, offset: 0 }; return; }
     if (reduced) { scrollToId(id, { immediate: true }); return; }
     audio.sfx('whoosh');
     setRoute({ id, label, key: Date.now() });
     setTimeout(() => scrollToId(id, { immediate: true }), 700);
     setTimeout(() => setRoute(null), 1500);
-  }, [stage, reduced]);
+  }, [stage, reduced, journey, setMode]);
 
   const ctx = useMemo(() => ({
-    stage, stamps, collect, muted, toggleMute, reduced, setReduced, panel, setPanel, travelTo, replayIntro, pending, clearPending,
-  }), [stage, stamps, collect, muted, toggleMute, reduced, panel, travelTo, replayIntro, pending, clearPending]);
+    stage, mode, setMode, journey, anchorRef, stamps, collect, muted, toggleMute, reduced, setReduced, panel, setPanel, travelTo, replayIntro, pending, clearPending,
+  }), [stage, mode, setMode, journey, stamps, collect, muted, toggleMute, reduced, panel, travelTo, replayIntro, pending, clearPending]);
 
   return (
     <JourneyContext.Provider value={ctx}>
@@ -83,7 +114,7 @@ export default function App() {
         <div className="grain min-h-screen" data-testid="soor-app">
           <AnimatePresence>
             {stage === 'loading' && <Loader key="loader" onDone={() => setStage('intro')} />}
-            {stage === 'intro' && <Intro key="intro" onDone={finishIntro} />}
+            {stage === 'intro' && <Intro key="intro" onDone={finishIntro} savedMode={mode} />}
           </AnimatePresence>
           <Journey />
           {stage === 'journey' && <Dock />}

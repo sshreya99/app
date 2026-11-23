@@ -135,3 +135,35 @@ html.lenis, html.lenis body { height: auto; }
 .wp { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; }
 
 html.calm *, html.calm *::before, html.calm *::after { animation-duration: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0s !important; }
+
+/* Opening scene — painted sunset world */
+.intro-sky-img { animation: sky-breathe 40s ease-in-out infinite alternate; }
+@keyframes sky-breathe { to { transform: scale(1.06) translateX(-1.2%); } }
+.intro-light { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light; background: radial-gradient(60% 45% at 50% 78%, rgba(255,226,160,.9), transparent 70%), linear-gradient(180deg, rgba(120,63,84,.35), transparent 45%); animation: light-shift 11s ease-in-out infinite alternate; }
+@keyframes light-shift { from { opacity: .55; } to { opacity: 1; } }
+.intro-sil { opacity: .46; -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 98%); mask-image: linear-gradient(180deg, #000 45%, transparent 98%); }
+.branch-sway { transform-origin: 0 0; animation: branch 7.5s ease-in-out infinite alternate; filter: drop-shadow(0 14px 18px rgba(74,38,53,.28)); }
+.branch-sway.b { animation-duration: 9s; animation-delay: -3s; }
+@keyframes branch { from { transform: rotate(-1.4deg); } to { transform: rotate(1.6deg); } }
+.birds { animation: birds 70s linear infinite; }
+@keyframes birds { from { transform: translate(-20vw, 0); } to { transform: translate(120vw, -14vh); } }
+.bird { animation: flap .7s ease-in-out infinite alternate; }
+@keyframes flap { from { transform: scaleY(1); } to { transform: scaleY(-.35); } }
+.intro-scrim { position: absolute; inset: -14% -45%; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(74,38,53,.62), rgba(74,38,53,.34) 55%, transparent); }
+.intro-ink { color: #FFF6EA; text-shadow: 0 2px 18px rgba(59,31,43,.7), 0 1px 3px rgba(59,31,43,.75); }
+.foil-btn.lit { box-shadow: inset 0 1px 0 #fff5d6, inset 0 -2px 0 #8a5a1c, 0 0 0 6px rgba(251,227,161,.35), 0 0 46px 10px rgba(255,214,140,.85); filter: brightness(1.12); }
+
+/* Palace terrace (replaces the plain grid floor) */
+.floor { background-color: #D9B28C; background-position: center top; background-size: cover; background-repeat: no-repeat; box-shadow: 0 -1px 0 rgba(255,236,200,.8), 0 -14px 40px rgba(255,214,150,.35); }
+.floor::before { inset: 0 0 auto 0; height: 12px; transform: none; background-image: none; background: linear-gradient(180deg, #F3DDBB, #CFA47C 55%, #A77A58); box-shadow: 0 6px 14px rgba(74,38,53,.35); }
+.floor::after { background: radial-gradient(60% 90% at 50% 30%, rgba(255,226,160,.5), transparent 70%), linear-gradient(180deg, rgba(120,63,84,.28), transparent 26%, transparent 60%, rgba(74,38,53,.45)); }
+.case-glow { position: absolute; left: 50%; bottom: -46px; width: 230%; height: 150px; transform: translateX(-50%); pointer-events: none; background: radial-gradient(closest-side, rgba(255,222,150,.55), transparent); mix-blend-mode: screen; }
+.leather { background-image: var(--noise), linear-gradient(118deg, rgba(255,214,160,.28) 0%, transparent 34%, transparent 70%, rgba(40,10,20,.25)), radial-gradient(120% 90% at 30% 15%, #A9625F 0%, #8C4F50 45%, #6B373C 100%); background-blend-mode: overlay, normal, normal; box-shadow: inset 0 0 30px rgba(40,10,20,.45), inset 0 1px 0 rgba(255,220,180,.35); }
+.leather-side { background-image: var(--noise), linear-gradient(90deg, #5d2e33, #7a4045); background-blend-mode: overlay, normal; }
+
+/* Passport — choose your journey */
+.choose-page::after { content: ''; position: absolute; inset: 3.2%; border: 1px solid rgba(217,163,75,.6); outline: 1px solid rgba(140,79,80,.22); outline-offset: 3px; border-radius: 6px; pointer-events: none; }
+.journey-card { z-index: 1; background: linear-gradient(180deg, rgba(255,250,242,.92), rgba(246,214,181,.55)); box-shadow: inset 0 0 0 1px rgba(140,79,80,.28), 0 6px 14px -8px rgba(59,31,43,.5); transition: box-shadow .45s ease; cursor: pointer; }
+.journey-card:hover, .journey-card:focus-visible { box-shadow: inset 0 0 0 1.5px rgba(217,163,75,.95), 0 12px 22px -10px rgba(59,31,43,.55); }
+.journey-card.is-current { box-shadow: inset 0 0 0 1.5px rgba(89,125,114,.75), 0 6px 14px -8px rgba(59,31,43,.5); }
+.journey-card.is-picked { box-shadow: inset 0 0 0 2px #D9A34B, 0 0 0 3px rgba(251,227,161,.55), 0 0 30px 4px rgba(255,214,140,.75), 0 16px 26px -12px rgba(59,31,43,.6); }

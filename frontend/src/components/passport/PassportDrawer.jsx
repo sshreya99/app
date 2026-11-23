@@ -1,20 +1,21 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
-import { STAMPS, COUPLE } from '@/data/wedding';
+import { COUPLE } from '@/data/wedding';
+import { ChooseLeftPage, ChooseRightPage } from '@/components/passport/JourneyChoice';
 import { useJourney } from '@/context/JourneyContext';
 import { audio } from '@/lib/audio';
 import { Stamp } from '@/components/passport/Stamp';
 import { InsideCover, IdentityPage } from '@/components/passport/PassportPages';
 
-const StampPage = ({ ids, title, onGo }) => {
+const StampPage = ({ list, title, onGo }) => {
   const { stamps } = useJourney();
   return (
     <div className="passport-page h-full w-full p-[6%] flex flex-col">
       <p className="font-regal text-[#8C4F50] tracking-[0.2em] text-[clamp(7px,2.8cqw,11px)] border-b border-[#8C4F50]/30 pb-[3%]">{title}</p>
       <div className="grid flex-1 grid-cols-2 place-items-center gap-[4%] pt-[4%]">
-        {ids.map((id, i) => {
-          const s = STAMPS.find((x) => x.id === id); const got = stamps.includes(id);
+        {list.map((s, i) => {
+          const { id } = s; const got = stamps.includes(id);
           return (
             <button key={id} onClick={() => onGo(s)} className="flex flex-col items-center transition-transform duration-300 hover:scale-105" data-testid={`passport-stamp-${id}`} aria-label={`${s.title} — ${got ? 'collected' : 'not yet collected'}. Go there.`}>
               <Stamp stamp={s} inked={got} size="100%" className={`w-[90%] ${got ? '' : 'opacity-70'}`} style={{ rotate: `${(i % 2 ? 6 : -7)}deg` }} />
@@ -28,13 +29,15 @@ const StampPage = ({ ids, title, onGo }) => {
 };
 
 const NotesPage = () => {
-  const { stamps } = useJourney();
+  const { stamps, journey } = useJourney();
+  const STAMPS = journey.stamps;
+  const got = STAMPS.filter((s) => stamps.includes(s.id)).length;
   return (
     <div className="passport-page h-full w-full p-[8%] flex flex-col justify-center text-center gap-3">
       <p className="font-regal text-[#8C4F50] tracking-[0.2em] text-[clamp(7px,2.8cqw,11px)]">NOTES</p>
       <p className="font-serif-c italic text-[#3B1F2B] text-[clamp(11px,4.6cqw,20px)] leading-snug">“Every journey has a destination. Ours begins with forever.”</p>
       <p className="font-script text-[#8C4F50] text-[clamp(16px,7cqw,30px)]">{COUPLE.short}</p>
-      <p className="font-mono-p text-[#5a2f33] text-[clamp(7px,2.8cqw,11px)]">{stamps.length} of {STAMPS.length} stamps collected</p>
+      <p className="font-mono-p text-[#5a2f33] text-[clamp(7px,2.8cqw,11px)]">{got} of {STAMPS.length} stamps collected</p>
     </div>
   );
 };
@@ -42,8 +45,13 @@ const NotesPage = () => {
 const Back = () => <div className="endpaper h-full w-full" />;
 
 export const PassportDrawer = ({ open, onClose }) => {
-  const { travelTo } = useJourney();
+  const { travelTo, journey, mode, setMode } = useJourney();
   const [spread, setSpread] = useState(0);
+  const [picked, setPicked] = useState(null);
+  const half = Math.ceil(journey.stamps.length / 2);
+  // Changing the journey here re-filters the site behind the passport; the stamp shows the new choice.
+  const onPick = (m) => { if (picked) return; if (m === mode) return; setPicked(m); audio.sfx('stamp'); setTimeout(() => { setMode(m); }, 900); setTimeout(() => setPicked(null), 2200); };
+  const choice = { picked, current: mode || 'complete', onPick };
   const [flip, setFlip] = useState(null);
   const [pw, setPw] = useState(280);
 
@@ -59,8 +67,9 @@ export const PassportDrawer = ({ open, onClose }) => {
   const onGo = (s) => travelTo(s.section, s.title);
   const pages = [
     <InsideCover key="a" />, <IdentityPage key="b" />,
-    <StampPage key="c" ids={['sf', 'la', 'sj', 'lucknow']} title="VISAS · I" onGo={onGo} />,
-    <StampPage key="d" ids={['vadodara', 'wedding', 'reception', 'rajahmundry']} title="VISAS · II" onGo={onGo} />,
+    <ChooseLeftPage key="j1" {...choice} />, <ChooseRightPage key="j2" {...choice} />,
+    <StampPage key="c" list={journey.stamps.slice(0, half)} title="VISAS · I" onGo={onGo} />,
+    <StampPage key="d" list={journey.stamps.slice(half)} title="VISAS · II" onGo={onGo} />,
     <NotesPage key="e" />, <Back key="f" />,
   ];
   const last = pages.length / 2 - 1;
@@ -82,7 +91,7 @@ export const PassportDrawer = ({ open, onClose }) => {
           onClick={onClose} role="dialog" aria-modal="true" aria-label="Your SOOR passport" data-testid="passport-drawer">
           <div className="text-center" onClick={(e) => e.stopPropagation()}>
             <p className="font-regal text-[11px] tracking-[0.4em] text-[#F6D6B5]">YOUR PASSPORT</p>
-            <p className="font-serif-c italic text-2xl text-[#FBE3A1]">Collected stamps & destinations</p>
+            <p className="font-serif-c italic text-2xl text-[#FBE3A1]">{spread === 1 ? 'Choose your journey' : 'Collected stamps & destinations'}</p>
           </div>
           <motion.div onClick={(e) => e.stopPropagation()} initial={{ y: 60, rotateX: 30, opacity: 0 }} animate={{ y: 0, rotateX: 0, opacity: 1 }} exit={{ y: 40, opacity: 0 }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             onPanEnd={(e, info) => { if (info.offset.x < -40) go(1); else if (info.offset.x > 40) go(-1); }}
@@ -103,7 +112,8 @@ export const PassportDrawer = ({ open, onClose }) => {
             <button className="icon-chip" onClick={() => go(-1)} disabled={spread === 0} aria-label="Previous page" data-testid="passport-prev-page"><ChevronLeft size={18} /></button>
             <span className="font-mono-p text-xs text-[#F6D6B5]" data-testid="passport-page-indicator">{spread + 1} / {last + 1}</span>
             <button className="icon-chip" onClick={() => go(1)} disabled={spread === last} aria-label="Next page" data-testid="passport-next-page"><ChevronRight size={18} /></button>
-            <button className="icon-chip ml-4" onClick={onClose} aria-label="Close passport" data-testid="passport-close"><X size={16} /></button>
+            <button className="icon-chip !w-auto px-3 ml-2 text-[10px] font-semibold tracking-wider uppercase" onClick={() => { if (spread !== 1 && !flip) { audio.sfx('page'); setSpread(1); } }} data-testid="passport-change-journey">Change journey</button>
+            <button className="icon-chip ml-2" onClick={onClose} aria-label="Close passport" data-testid="passport-close"><X size={16} /></button>
           </div>
         </motion.div>
       )}

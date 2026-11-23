@@ -41,7 +41,9 @@ export const FlightLayer = ({ containerRef }) => {
     const pageTop = () => cont.getBoundingClientRect().top + window.scrollY;
 
     const build = () => {
-      const W = cont.offsetWidth; const H = cont.scrollHeight; const top = pageTop();
+      // offsetHeight (not scrollHeight): the route SVG itself must never prop the page open after chapters are removed.
+      svgRef.current.style.height = '0px';
+      const W = cont.offsetWidth; const H = cont.offsetHeight; const top = pageTop();
       svgRef.current.setAttribute('viewBox', `0 0 ${W} ${H}`);
       svgRef.current.style.height = `${H}px`;
       const gut = W < 640 ? 12 : Math.min(72, W * 0.045);
