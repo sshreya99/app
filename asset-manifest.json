@@ -1,7 +1,12 @@
 {
   "files": {
-    "main.css": "./static/css/main.a73847fc.css",
-    "main.js": "./static/js/main.e549a97c.js",
+    "main.css": "./static/css/main.fab6f015.css",
+    "main.js": "./static/js/main.d589712d.js",
+    "static/css/385.2245f053.chunk.css": "./static/css/385.2245f053.chunk.css",
+    "static/js/385.071edcb1.chunk.js": "./static/js/385.071edcb1.chunk.js",
+    "static/js/186.fadbaa10.chunk.js": "./static/js/186.fadbaa10.chunk.js",
+    "static/js/569.86cda5f3.chunk.js": "./static/js/569.86cda5f3.chunk.js",
+    "static/js/713.8016ef81.chunk.js": "./static/js/713.8016ef81.chunk.js",
     "static/media/tiro-devanagari-hindi-devanagari-400-normal.woff2": "./static/media/tiro-devanagari-hindi-devanagari-400-normal.092436f648d566692232.woff2",
     "static/media/tiro-devanagari-hindi-devanagari-400-normal.woff": "./static/media/tiro-devanagari-hindi-devanagari-400-normal.35e2d707fafd642510e6.woff",
     "static/media/great-vibes-latin-ext-400-normal.woff2": "./static/media/great-vibes-latin-ext-400-normal.771ce16cad228d2b7332.woff2",
@@ -115,7 +120,7 @@
     "index.html": "./index.html"
   },
   "entrypoints": [
-    "static/css/main.a73847fc.css",
-    "static/js/main.e549a97c.js"
+    "static/css/main.fab6f015.css",
+    "static/js/main.d589712d.js"
   ]
 }
