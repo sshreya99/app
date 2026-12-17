@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "./static/css/main.a73847fc.css",
-    "main.js": "./static/js/main.93d17e84.js",
+    "main.js": "./static/js/main.e549a97c.js",
     "static/media/tiro-devanagari-hindi-devanagari-400-normal.woff2": "./static/media/tiro-devanagari-hindi-devanagari-400-normal.092436f648d566692232.woff2",
     "static/media/tiro-devanagari-hindi-devanagari-400-normal.woff": "./static/media/tiro-devanagari-hindi-devanagari-400-normal.35e2d707fafd642510e6.woff",
     "static/media/great-vibes-latin-ext-400-normal.woff2": "./static/media/great-vibes-latin-ext-400-normal.771ce16cad228d2b7332.woff2",
@@ -116,6 +116,6 @@
   },
   "entrypoints": [
     "static/css/main.a73847fc.css",
-    "static/js/main.93d17e84.js"
+    "static/js/main.e549a97c.js"
   ]
 }
