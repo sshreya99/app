@@ -96,7 +96,6 @@ export default function Intro({ onDone, savedMode }) {
     if (lit) return;
     setLit(true); audio.startMusic();
     const at = (ms, fn) => later(fn, ms);
-    if (reduced) { at(240, () => setPhase('bless')); at(2200, () => setPhase('choose')); return; }
     at(240, () => { setPhase('bless'); audio.sfx('chime'); });
     const T = 3500; // Ganpati blessing
     at(T, () => { audio.sfx('whoosh'); setPhase('fall'); });

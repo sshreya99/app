@@ -24,7 +24,7 @@ export default function WeddingScene() {
   return (
     <section id="wedding" className="relative" data-testid="wedding-scene">
       <div ref={ref} className="relative" style={{ height: reduced ? 'auto' : '280svh' }} data-plane-hide>
-        <i className="wp" data-wp="r" style={{ top: '3%' }} /><i className="wp" data-wp="l" style={{ top: '97%' }} />
+        <i className="wp" data-wp="r" style={{ top: '3%' }} /><i className="wp" data-wp="l" style={{ top: '50%' }} /><i className="wp" data-wp="r" style={{ top: '97%' }} />
         <div className={`${reduced ? 'h-[100svh]' : 'sticky top-0 h-[100svh]'} relative overflow-hidden bg-[#783F54]`}>
           <img data-bg src={IMG.mandap} alt="Illustrated wedding mandap at sunset in a Nawabi courtyard" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(59,31,43,.7),rgba(59,31,43,.05)_40%,rgba(59,31,43,.55))]" />
@@ -48,7 +48,7 @@ export default function WeddingScene() {
         </div>
       </div>
       <div className="relative px-6 py-24 sm:px-10 sm:py-32">
-        <i className="wp" data-wp="r" style={{ top: '30%' }} />
+        <i className="wp" data-wp="r" style={{ top: '5%' }} /><i className="wp" data-wp="r" style={{ top: '95%' }} />
         <div className="mx-auto max-w-7xl"><EventScene ev={WEDDING} index={0} city="Lucknow" /></div>
       </div>
     </section>

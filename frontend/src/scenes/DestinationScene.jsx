@@ -41,7 +41,7 @@ const Reveal = ({ dest }) => {
 
   return (
     <div ref={ref} className="relative" style={{ height: reduced ? 'auto' : '280svh' }}>
-      <i className="wp" data-wp="l" style={{ top: '4%' }} /><i className="wp" data-wp="r" style={{ top: '50%' }} /><i className="wp" data-wp="l" style={{ top: '96%' }} />
+      <i className="wp" data-wp="l" style={{ top: '4%' }} /><i className="wp" data-wp="r" style={{ top: '50%' }} /><i className="wp" data-wp="r" style={{ top: '96%' }} />
       <div className={`${reduced ? 'h-[100svh]' : 'sticky top-0 h-[100svh]'} relative overflow-hidden bg-[#F5BFA6]`}>
         <div className="absolute inset-0 bg-[linear-gradient(180deg,#E9A098,#F6D6B5)]" />
         <div data-window className="absolute inset-0 overflow-hidden">
@@ -84,7 +84,7 @@ export default function DestinationScene({ dest }) {
     <section id={dest.id} className="relative" data-testid={`destination-${dest.id}`}>
       <Reveal dest={dest} />
       <div id={`${dest.id}-events`} className="relative px-6 py-24 sm:px-10 sm:py-32">
-        <i className="wp" data-wp="r" style={{ top: '20%' }} /><i className="wp" data-wp="l" style={{ top: '60%' }} /><i className="wp" data-wp="r" style={{ top: '98%' }} />
+        <i className="wp" data-wp="r" style={{ top: '12%' }} /><i className="wp" data-wp="r" style={{ top: '55%' }} /><i className="wp" data-wp="r" style={{ top: '98%' }} />
         <motion.div className="mx-auto max-w-7xl" onViewportEnter={() => collect(dest.stampId)} viewport={{ once: true, amount: 0.05 }}>
           <div className="mb-16 max-w-2xl">
             <Kicker className="text-[#8C4F50]">{dest.city} · {dest.state}</Kicker>

@@ -1,0 +1,2 @@
+// Natural size of each text-free ceremony illustration (soft transparent edges baked in), keyed by event id.
+export const EVENT_ART = {"carnival": [848, 782], "devi-poojan": [848, 784], "ganesh-sthapana": [848, 835], "garba": [848, 765], "lucknow-mehndi": [848, 836], "lunch": [848, 803], "mosadu": [848, 910], "rajahmundry-reception": [848, 794], "ring-sangeet": [848, 884], "tel-poojan": [848, 834], "tilak": [848, 838], "vadodara-haldi": [848, 799], "vadodara-reception": [848, 835], "wedding-ceremony": [848, 892]};

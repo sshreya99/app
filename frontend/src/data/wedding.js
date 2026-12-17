@@ -1,4 +1,5 @@
 // Central, editable wedding content.
+import { EVENT_ART } from '@/data/eventArt';
 const img = (n) => `/assets/${n}.webp?v=2`;
 
 export const IMG = {
@@ -105,7 +106,7 @@ export const DESTINATIONS = [
 
 // Every ceremony has two separate assets: a text-free illustration for the page and the original invitation poster.
 const OWNER = { groom: 'Rohan’s', bride: 'Surabhi’s', shared: 'Surabhi & Rohan’s' };
-const art = (e, d) => ({ audience: d.audience, owner: d.owner || OWNER[d.audience], ...e, image: `/assets/events/${e.id}.webp?v=3`, poster: `/assets/posters/${e.id}.webp` });
+const art = (e, d) => ({ audience: d.audience, owner: d.owner || OWNER[d.audience], ...e, image: `/assets/events/${e.id}.webp?v=4`, size: EVENT_ART[e.id], poster: `/assets/posters/${e.id}.webp` });
 DESTINATIONS.forEach((d) => { d.events = d.events.map((e) => art(e, d)); });
 
 export const WEDDING = art(ev('wedding-ceremony', 'The Wedding Day', IMG.mandap, 'The moment every route has been leading to.', D.jan26, '12:30 PM onwards', VENUES.centrum, {

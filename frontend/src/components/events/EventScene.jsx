@@ -1,4 +1,7 @@
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { INTRO_IMG } from '@/data/wedding';
+import { useJourney } from '@/context/JourneyContext';
 import { CalendarDays, Clock, MapPin, Shirt, Navigation } from 'lucide-react';
 import { Kicker } from '@/components/common/Ui';
 
@@ -18,16 +21,23 @@ const Row = ({ icon: Icon, k, v, testid, wide }) => (
 
 export const EventScene = ({ ev, index, city }) => {
   const flip = index % 2 === 1;
+  const { reduced } = useJourney();
+  const artRef = useRef(null);
+  const { scrollYProgress } = useScroll({ target: artRef, offset: ['start end', 'end start'] });
+  const hazeY = useTransform(scrollYProgress, [0, 1], ['6%', '-6%']);
+  const sprigY = useTransform(scrollYProgress, [0, 1], ['10%', '-30%']);
+  const sprigY2 = useTransform(scrollYProgress, [0, 1], ['-10%', '40%']);
   const base = `event-${ev.id}`;
   return (
-    <article className={`grid items-center gap-8 lg:gap-14 lg:grid-cols-2 ${flip ? 'lg:[&>*:first-child]:order-2' : ''}`} data-testid={base}>
-      <motion.div className="relative" initial="hide" whileInView="show" viewport={{ once: true, amount: 0.1 }}>
-        <motion.div className="arch-frame relative mx-auto aspect-[4/5] w-full max-w-[34rem] bg-[#F5BFA6] shadow-[0_40px_80px_-40px_rgba(120,63,84,.7)]" variants={{ hide: { clipPath: 'inset(100% 0% 0% 0%)' }, show: { clipPath: 'inset(0% 0% 0% 0%)', transition: { duration: 1.3, ease: [0.22, 1, 0.36, 1] } } }}>
-          <motion.img src={ev.image} alt={`${ev.owner} ${ev.name}`} loading="lazy" width="848" height="1060" data-testid={`${base}-image`} className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: ev.focus || '50% 100%' }}
-            variants={{ hide: { scale: 1.12 }, show: { scale: 1, transition: { duration: 1.8, ease: [0.22, 1, 0.36, 1] } } }} />
-          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_78%,rgba(59,31,43,.22))]" />
-        </motion.div>
-      </motion.div>
+    <article className={`relative z-[31] grid items-center gap-8 lg:gap-20 lg:grid-cols-2 ${flip ? 'lg:[&>*:first-child]:order-2' : ''}`} data-testid={base}>
+      {/* Artwork painted into the page: no frame, its own soft edges, haze behind and sprigs in front for depth */}
+      <div ref={artRef} className={`relative mx-auto w-full max-w-[40rem] ${flip ? 'lg:translate-x-[4%]' : 'lg:-translate-x-[4%]'} lg:scale-[1.08]`} data-testid={`${base}-art`}>
+        <motion.div aria-hidden="true" className="pointer-events-none absolute -inset-[12%] rounded-full bg-[radial-gradient(closest-side,rgba(255,221,170,.6),rgba(245,191,166,.28)_55%,transparent)]" style={{ y: reduced ? 0 : hazeY }} />
+        <motion.img src={ev.image} alt={`${ev.owner} ${ev.name}`} loading="lazy" width={ev.size[0]} height={ev.size[1]} data-testid={`${base}-image`} className="relative block h-auto w-full" draggable="false"
+          initial={{ opacity: 0, scale: 0.96, filter: 'blur(14px)' }} whileInView={{ opacity: 1, scale: 1, filter: 'blur(0px)' }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }} />
+        <motion.img aria-hidden="true" alt="" src={INTRO_IMG.branch} loading="lazy" draggable="false" className={`pointer-events-none absolute -top-[15%] w-[30%] opacity-90 ${flip ? '-right-[15%]' : '-left-[15%]'}`} style={{ y: reduced ? 0 : sprigY, scaleX: flip ? -1 : 1 }} />
+        <motion.img aria-hidden="true" alt="" src={INTRO_IMG.branch} loading="lazy" draggable="false" className={`pointer-events-none absolute -bottom-[9%] w-[22%] opacity-80 ${flip ? '-left-[9%]' : '-right-[9%]'}`} style={{ y: reduced ? 0 : sprigY2, scaleX: flip ? 1 : -1, scaleY: -1 }} />
+      </div>
 
       <motion.div initial="hide" whileInView="show" viewport={{ once: true, amount: 0.1 }} variants={{ hide: { opacity: 0, y: 40 }, show: { opacity: 1, y: 0, transition: { duration: 1, ease: [0.22, 1, 0.36, 1] } } }}>
         <Kicker className="text-[#8C4F50]">{city} · {String(index + 1).padStart(2, '0')}</Kicker>

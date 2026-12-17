@@ -114,7 +114,7 @@ export default function App() {
         <div className="grain min-h-screen" data-testid="soor-app">
           <AnimatePresence>
             {stage === 'loading' && <Loader key="loader" onDone={() => setStage('intro')} />}
-            {stage === 'intro' && <Intro key="intro" onDone={finishIntro} savedMode={mode} />}
+            {stage === 'intro' && <MotionConfig key="intro" reducedMotion="never"><Intro onDone={finishIntro} savedMode={mode} /></MotionConfig>}
           </AnimatePresence>
           <Journey />
           {stage === 'journey' && <Dock />}
