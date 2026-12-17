@@ -5,14 +5,15 @@ import { COUPLE, IMG } from '@/data/wedding';
 import { useJourney } from '@/context/JourneyContext';
 import { FoilButton, GhostButton, Kicker, MaskedLines, Ornament } from '@/components/common/Ui';
 
-const CITIES = ['San Francisco', 'Los Angeles', 'San Jose', 'Vadodara', 'Lucknow', 'Rajahmundry'];
+const CALIFORNIA = ['San Francisco', 'Los Angeles', 'San Jose'];
 
-const Marquee = () => (
+// Cities come from the chapters visible in the chosen journey, so a hidden destination is never named.
+const Marquee = ({ cities }) => (
   <div className="relative overflow-hidden border-y border-[#8C4F50]/20 py-4 sm:py-5" aria-hidden="true">
     <div className="marquee-track">
       {[0, 1].map((k) => (
         <div key={k} className="flex shrink-0 items-center">
-          {CITIES.map((c) => (
+          {cities.map((c) => (
             <span key={c + k} className="flex items-center font-regal text-3xl sm:text-5xl outline-text px-6 sm:px-10">
               {c}<span className="ml-12 sm:ml-20 text-[#D9A34B] text-xl" style={{ WebkitTextStroke: 0 }}>✦</span>
             </span>
@@ -75,7 +76,7 @@ export default function JourneyHero() {
           </motion.div>
         </motion.div>
       </div>
-      <Marquee />
+      <Marquee cities={[...CALIFORNIA, ...new Set(journey.destinations.map((d) => d.city))]} />
     </section>
   );
 }

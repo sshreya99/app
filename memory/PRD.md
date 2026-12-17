@@ -81,3 +81,18 @@ User choices: event details stay as editable placeholders; RSVP is static for no
 - P0: RSVP boarding-pass backend (kept separate from journey mode)
 - P1: Dress codes per event; exact map pins; audio autoplay/quality review
 - P2: Couple's RSVP dashboard; silence GSAP "target not found" warnings on hero mount
+
+## Update — Master update (8 changes) (Dec 2026)
+1. Automatic opening: one click (Begin Our Journey) -> Ganpati blessing (`phase 'bless'`) -> suitcase -> passport opens/stamps -> journey choice. Unlock/Enter buttons removed (`Intro.jsx begin()` timeline).
+2. `scenes/BusScene.jsx` replaces the California map (`RoutesScene` deleted): scroll-scrubbed bus LA -> San José, Rohan waiting, 0-7h clock; leads into unchanged `FirstMeetingScene`.
+3. Filtering: Vadodara Reception is groom+complete, Rajahmundry Reception bride+complete; Lunch is its own event. Totals 9 / 8 / 14. Flights derive from the previous visible chapter (`code` per destination). Hero marquee and header end-code follow the mode.
+4. Fold/Unfold removed; address always visible; Directions kept (`EventScene.jsx`, overlays `Fx` removed).
+5. Rajahmundry Reception: Friday, 5 February 2027, "12:00 PM followed by Lunch", Surya Gardens.
+6. RSVP/Check-in section and dock shortcut removed (`RsvpScene` deleted).
+7. `scenes/ClosingScene.jsx` rebuilt: royal garden, plane trail -> musical note, couple in wedding attire (equal height) meet under the arch, final message, FOREVER stamp, passport closes; timed sequence runs once (`data-step` 0-9), resets on Replay.
+8. Event art: `/assets/events/<event-id>.webp` (text-free 4:5, edited from the user's posters), originals at `/assets/posters/<event-id>.webp` (+ 4 family/blessing posters and `wedding-varmala`, stored but not shown). Mapping is by event id in `art()` in `data/wedding.js`.
+- Tested: /app/test_reports/iteration_4.json (one marquee leak found and fixed afterwards).
+
+## Backlog
+- P1: Dress codes; exact map pins; place for the family/blessings posters; poster viewer if wanted
+- P2: Silence GSAP "target not found" warnings on hero mount; true walk-cycle animation for the finale couple

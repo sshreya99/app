@@ -156,7 +156,8 @@ export const getJourney = (mode) => {
         : { ...d.flight, ...(d.flightByMode?.[mode] || {}) },
     }))
     // Every flight departs from wherever the previous visible chapter was, so no leg touches a hidden city.
-    .map((d, i, all) => (i === 0 ? d : { ...d, flight: { ...d.flight, from: all[i - 1].code, fromCity: all[i - 1].city, to: d.code, toCity: d.city } }));
+    // (Same-city chapters keep their own flight: in the bride's journey the baraat still flies in to Lucknow.)
+    .map((d, i, all) => (i === 0 || all[i - 1].code === d.code ? d : { ...d, flight: { ...d.flight, from: all[i - 1].code, fromCity: all[i - 1].city, to: d.code, toCity: d.city } }));
   const sections = new Set(['california', 'meeting', ...destinations.map((d) => d.id)]);
   return {
     mode, destinations,

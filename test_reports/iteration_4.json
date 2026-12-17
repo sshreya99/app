@@ -1,0 +1,48 @@
+{
+  "summary": "Frontend-only verification of SOOR after the 8 cumulative updates: automatic intro, bus scene (replaces California map), 3-mode filtering with lunch as its own event, always-visible event details, Rajahmundry reception schedule, RSVP removal, closing scene, caricature illustrations. Most of the spec passes cleanly. One real content leak (Rajahmundry text in groom mode) was found. All image/poster assets load. No console errors beyond harmless GSAP 'target not found' warnings.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "JourneyHero (#welcome) marquee", "issue": "In GROOM mode the hero marquee track (SPAN.flex.items-center inside .marquee-track inside SECTION#welcome[journey-hero]) contains the word 'Rajahmundry' (two occurrences, visible, opacity 1). Spec for Rohan's Side says 'no Rajahmundry anywhere'. Same issue symmetrically for BRIDE mode: body text still contains 'Vadodara' coming from the hero marquee even though spec says no Vadodara in Surabhi's Side. The marquee is not filtered by audience/mode. Boarding announcements, event cards, destination sections, flight-* sections, map stops and journey-final-code are all correctly filtered — only the hero's scrolling destination marquee is leaking.", "selector": "[data-testid=journey-hero] .marquee-track", "priority": "HIGH"}
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "verified": [
+    "Fresh visit (localStorage cleared): begin-journey-button appears; clicking once triggers automatic timeline — ganpati-blessing visible @ ~0.5s, approved-stamp @ ~13.2s, journey-option-groom becomes clickable (passes elementFromPoint hit-test at center) @ ~16.7s. Well within the 16-35s spec window.",
+    "Removed buttons unlock-journey-button, enter-journey-button, passport-open-hint do NOT exist in the DOM at any point (before or during the sequence).",
+    "skip-intro-button is present during the whole intro, before the choice spread.",
+    "After clicking journey-option-groom the intro overlay dismisses, journey-hero becomes visible, URL updates to ?journey=groom, header label = ROHAN'S SIDE.",
+    "GROOM mode: visible event articles are exactly [ganesh-sthapana, mosadu, vadodara-haldi, lunch, garba, carnival, ring-sangeet, wedding-ceremony, vadodara-reception] (9, correct order). Visible destination sections: #vadodara, #baraat, #vadodara-reception only (#rajahmundry section not rendered; #flight-rajahmundry section not in DOM). journey-final-code = BDQ. Last boarding card = LKO Lucknow -> BDQ Vadodara. Map modal: map-stop-* = california, meeting, vadodara, baraat, vadodara-reception (no rajahmundry, no lucknow stop). Map cities: california, sanjose, vadodara, lucknow (no map-city-rajahmundry). Dock passport badge total = /6. passport-complete-scene says '1 of 6 destinations collected'.",
+    "BRIDE mode (direct ?journey=bride + saved): visible events are exactly [tilak, devi-poojan, tel-poojan, lucknow-mehndi, carnival, ring-sangeet, wedding-ceremony, rajahmundry-reception] (8, correct order). Sections #lucknow, #baraat, #rajahmundry only. journey-final-code = RJA. Map stops: california, meeting, lucknow, baraat, rajahmundry (no vadodara, no vadodara-reception). Map cities: california, sanjose, lucknow, rajahmundry (no vadodara). Dock badge total = /6.",
+    "COMPLETE mode: all 14 events in the exact expected order [tilak, devi-poojan, tel-poojan, lucknow-mehndi, ganesh-sthapana, mosadu, vadodara-haldi, lunch, garba, carnival, ring-sangeet, wedding-ceremony, vadodara-reception, rajahmundry-reception]. 5 destination sections (#lucknow, #vadodara, #baraat, #vadodara-reception, #rajahmundry). journey-final-code = RJA. Dock badge total /8. No bottom gap — journey-main bottom == document scrollHeight (delta 0.28px).",
+    "Event owner lines: ganesh-sthapana/mosadu/vadodara-haldi/lunch/garba = 'Rohan’s'; tilak/devi-poojan/tel-poojan/lucknow-mehndi (bride mode) = 'Surabhi’s'; carnival, ring-sangeet, wedding-ceremony, both receptions = 'Surabhi & Rohan’s' — all correct.",
+    "Event details always visible without any click: event-*-address boxes have non-zero rendered height (39.75px desktop). No element with data-testid ending in '-details-toggle'. Body text does NOT contain 'Unfold invitation' or 'Fold invitation' in any mode.",
+    "Event illustrations: all event-<id>-image src = /assets/events/<id>.webp?v=3, naturalWidth 848 x naturalHeight 1060 (4:5), present for all 9/8/14 events in their respective modes.",
+    "Original posters: /assets/posters/<id>.webp returns 200 for all 14 event ids (tilak, devi-poojan, tel-poojan, lucknow-mehndi, ganesh-sthapana, mosadu, vadodara-haldi, lunch, garba, carnival, ring-sangeet, wedding-ceremony, vadodara-reception, rajahmundry-reception).",
+    "Rajahmundry reception card (bride + complete): time = '12:00 PM followed by Lunch', date = 'Friday, 5 February 2027', venue = 'Surya Gardens', address = 'Rajahmundry, Andhra Pradesh'.",
+    "Vadodara reception time remains '7:00 PM'. Rajahmundry reception text does NOT contain '7:00 PM'.",
+    "RSVP removal: no #rsvp section in DOM, no [data-testid=dock-rsvp-button], no text 'Confirm Your Boarding', no text 'Check-in'. Dock has exactly these visible buttons: dock-passport-button, dock-map-button, dock-itinerary-button, dock-reduce-motion-button, dock-replay-intro-button.",
+    "BUS SCENE (#routes, [data-testid=bus-scene]): no [data-testid=routes-scene] (California map) remains. Clock increases monotonically 0h 00m -> 7h 00m as the user scrolls down the pinned section (sampled every 300px). bus-vehicle left offset increases monotonically from -196 to 1081. Reverse scroll: clock decreases (7h 00m -> 1h 22m) and bus x decreases (1081 -> 52). When idle (no scroll) the clock does not change. At the end of the scrub the clock sticks at 7h 00m and the bus is well clear of bus-rohan (bus left 1081, rohan left 1707 — ~626px gap, face not covered). The next section (#meeting) still contains 'SAN JOSE CIVIC · AROUND 7:45 PM' and 'Surabhi, let’s go.'",
+    "CLOSING SCENE (#closing, [data-testid=closing-scene]): data-step attribute advances 1..9 within ~12s while scrolled into view. closing-replay-button and closing-top-button do NOT exist. Final step: closing-groom & closing-bride both visible with EQUAL rendered heights (399.30px each, diff = 0px). closing-text contains 'The flights may end.' and 'Our melody is just beginning.' Text visible: 'Rohan & Surabhi', '26 JANUARY 2027'. closing-invite-text contains 'Your presence is our favorite stamp.' and 'Join us as we tie the knot!'. closing-note (musical note SVG), closing-passport, forever-stamp all present. forever-stamp-text = 'DESTINATION: FOREVER\\n26 JAN 2027'. Scrolling up and back down keeps data-step at 9 (does not restart).",
+    "Reduced motion & re-entry not re-tested end-to-end this iteration (previous iteration verified), but the Calm button is still present in the dock and Replay goes through the automatic opening successfully.",
+    "No console errors. Horizontal overflow = 0 at 1920x1080, 820x1180 (tablet) and 390x844 (mobile).",
+    "GSAP warnings 'target [object NodeList] not found' and 'target not found' are emitted repeatedly on hero mount (same as iteration 3) — noisy but non-blocking."
+  ],
+  "test_report_links": [],
+  "action_items": [
+    "Filter the JourneyHero destination marquee by audience so that groom mode omits 'Rajahmundry' and bride mode omits 'Vadodara'/'Vadodara Reception'. The data layer is already filtered correctly for cards/sections/map/boarding — this is only the hero marquee track (SPAN inside .marquee-track inside SECTION#welcome[journey-hero]) iterating over all DESTINATIONS instead of getJourney(mode)."
+  ],
+  "critical_code_review_comments": [
+    "JourneyHero marquee iterates over the full DESTINATIONS list rather than the mode-filtered list, causing 'Rajahmundry' to appear in groom and 'Vadodara' to appear in bride — contradicts the explicit spec 'no Rajahmundry anywhere' for Rohan's Side.",
+    "DOM pre-mounts all events and sections even for filtered modes and relies on visibility/display to hide them. This makes automated visibility checks via getBoundingClientRect/getComputedStyle brittle (some choice/event elements report size while visually hidden behind the passport). Consider removing filtered nodes from the DOM or setting display:none consistently so queryable visibility matches rendered visibility.",
+    "Persistent GSAP 'target not found' warnings on hero mount — pre-existing from iteration 3; still worth cleaning up to reduce console noise and make real errors easier to spot."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A", "frontend": "~97%"},
+  "test_credentials": "N/A",
+  "seed_data_creation": "none",
+  "retest_needed": true,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Fastest way to reach each mode: set localStorage.setItem('soor-journey','groom'|'bride'|'complete') + visit ?journey=<mode>, wait for [data-testid=skip-intro-button], wait 1.5s, click it with force=True, then wait 2.5s. The journey DOM pre-mounts everything — use Array.from(...).filter(e => e.offsetParent !== null) to filter to the actually visible subset. For the automatic intro timing test, elementFromPoint at the center of journey-option-groom is the reliable 'choice spread is actually interactive' signal — getBoundingClientRect alone gives false positives because choice elements live inside the passport spread while it is still turning. The bug to re-check after the fix: in groom/bride modes, the hero marquee at the top of #welcome must not mention the opposite side's destination."
+}

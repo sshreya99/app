@@ -62,8 +62,8 @@ export default function BusScene() {
         </div>
 
         <img data-rohan src={IMG.groom} alt="Rohan waiting in San José" draggable="false" data-testid="bus-rohan"
-          className="absolute right-[4vw] top-[86%] h-[30svh] w-auto -translate-y-full drop-shadow-[0_14px_18px_rgba(59,31,43,.45)] sm:h-[40svh]" />
-        <div data-bus className="absolute left-0 top-[85.5%] w-[62vw] max-w-[560px] will-change-transform sm:w-[38vw]" data-testid="bus-vehicle">
+          className="absolute right-[4vw] top-[86%] h-[24svh] w-auto -translate-y-full drop-shadow-[0_14px_18px_rgba(59,31,43,.45)] sm:h-[40svh]" />
+        <div data-bus className="absolute left-0 top-[85.5%] w-[68vw] max-w-[560px] will-change-transform sm:w-[38vw]" data-testid="bus-vehicle">
           <div className="-translate-y-full">
             <img src={STORY_IMG.bus} alt="Surabhi looking out of the bus window" draggable="false" className="bus-bob w-full drop-shadow-[0_10px_10px_rgba(59,31,43,.4)]" />
             <div className="mx-auto -mt-1 h-3 w-[86%] rounded-[50%] bg-[#2a1018]/50 blur-[5px]" />
