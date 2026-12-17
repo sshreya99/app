@@ -1,0 +1,36 @@
+{
+  "summary": "Frontend-only verification of the three SOOR updates in this iteration: (A) 14 frameless event illustrations with per-image irregular transparency and warm haze + two flower sprigs, (B) golden flight plane/trail staying at the right page edge behind articles, (C) Calm-ON replay plays the full opening (Ganpati -> suitcase -> stamp -> choice) instead of jumping straight to the choice. All three updates PASS. No regressions found in mode filtering, event details or console errors.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "verified": [
+    "All 14 event-<id>-image elements (complete mode) have src = /assets/events/<id>.webp?v=4, img.complete=true, naturalWidth=848, naturalHeight=1060.",
+    "Real transparency check via canvas getImageData on all 14 images: alpha=0 at TL, TR, BL, BR AND top-center (x=W/2, y=2), alpha=255 at center-lower (x=W/2, y=0.7*H) — each image has its own irregular soft transparent edge and solid characters.",
+    "No frame: computed border-radius '0px', box-shadow 'none', clip-path 'none', border-width 0px for every event image; no ancestor between the image and the <article> has class 'arch-frame' or overflow:hidden/overflow-x:hidden/overflow-y:hidden. Visual screenshots of mosadu, wedding-ceremony, rajahmundry-reception (desktop & tablet) show no rectangle/arch edge — image dissolves into parchment.",
+    "Face visibility (screenshots): mosadu (5 people), wedding-ceremony, rajahmundry-reception and vadodara-haldi show all faces fully visible and solid on desktop 1920x1080 and tablet 768x1024; the two sprigs sit in opposite corners and do not cover any face; no character is cropped or faded.",
+    "Reveal: at page top, [data-testid=event-wedding-ceremony-image] has computed opacity 0; after scrollIntoView and ~2s wait, opacity rises to 1 (fade/un-blur in, no wipe). Confirmed same behaviour for the complete-mode sampling scroll pass (all 14 reach opacity 1 after being brought into view).",
+    "Layout alternating sides: within each multi-event destination section, art alternates left/right by index (lucknow-events: L,R,L,R; vadodara-events: L,R,L,R,L; baraat-events: L,R). The three single-event sections (wedding, vadodara-reception-events, rajahmundry-events) each render a single image on the left which matches a per-section index-0 of 'left'. Art bounding box does not intersect the event title or event card on desktop (art center is ~704px horizontally away from title center for every event); on mobile 390x844 the layout stacks (confirmed by zero horizontal overflow and dock visual state).",
+    "Flight trail: inside #vadodara-events on desktop 1920, the plane element inside [data-testid=flight-layer] has its center at x=1851 (96% of viewport width, > 85%). flight-layer computed z-index = 30, event <article> computed z-index = 31. document.elementFromPoint at the center of a visible event image returns the image itself (hit-test: event-ganesh-sthapana-image), not the flight layer — artwork and card are above the trail. Flight progress indicator still advances with scroll; plane remains at right edge during event scrolling.",
+    "Mobile 390x844: horizontal overflow = 0; plane sits at x=378 (97% of 390, right edge) inside #vadodara-events; bottom dock does not permanently cover faces — page scrolls normally; right-edge trail present.",
+    "Calm mode: clicking [data-testid=dock-reduce-motion-button] toggles label 'CALM' -> 'CALM ON'. With Calm ON, the wedding-ceremony image still reaches opacity ~1.0 when scrolled into view (reveal still runs under Calm). Replay intro -> begin-journey-button -> timings: ganpati-blessing visible @ 0.86s, invitation-arrived-text visible @ 5.81s (<=8s), approved-stamp visible @ 13.15s, journey-option-groom becomes interactive (center passes elementFromPoint hit-test) @ 15.98s. Choice is NOT interactive within 3s and is reached within 25s — matches spec. Calm toggled back off cleanly.",
+    "Regression: mode switching via ?journey=<mode> yields exactly the expected visible article sets — groom: 9 (ganesh-sthapana, mosadu, vadodara-haldi, lunch, garba, carnival, ring-sangeet, wedding-ceremony, vadodara-reception); bride: 8 (tilak, devi-poojan, tel-poojan, lucknow-mehndi, carnival, ring-sangeet, wedding-ceremony, rajahmundry-reception); complete: 14 (correct order).",
+    "Console: no JS errors in any of the runs (Calm intro, mode switching, scroll-through). Pre-existing GSAP 'target not found' warnings from prior iterations are still emitted but non-blocking."
+  ],
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Pre-existing: JourneyHero marquee still iterates the full DESTINATIONS list (not filtered), so groom mode shows 'Rajahmundry' in the hero marquee and bride mode shows 'Vadodara'. This was flagged in iteration_4 and is unchanged in this release; mentioning again because it is still live but out of scope for this iteration's bugs.",
+    "Pre-existing: noisy GSAP 'target not found' warnings on hero mount persist."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A", "frontend": "100% on the three iteration-5 changes; prior iteration_4 marquee bug still unresolved"},
+  "test_credentials": "N/A",
+  "seed_data_creation": "none",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Fast path: localStorage.setItem('soor-reduced','false'); localStorage.setItem('soor-journey','<mode>'); visit ?journey=<mode>; wait for [data-testid=skip-intro-button]; wait 1500ms; click skip with force=True; wait 2500ms. For Calm-intro timing: use elementFromPoint at the center of [data-testid=journey-option-groom] to detect when the choice is truly interactive — the heading becomes opacity>0 inside the still-turning passport much earlier and gives false positives. For transparency checks the images are same-origin so canvas.getImageData works without CORS tainting. The page pre-mounts all events; use article.offsetParent !== null to filter to the mode's visible set.",
+  "rca of the issue": "N/A — iteration passes."
+}

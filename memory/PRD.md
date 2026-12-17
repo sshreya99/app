@@ -96,3 +96,13 @@ User choices: event details stay as editable placeholders; RSVP is static for no
 ## Backlog
 - P1: Dress codes; exact map pins; place for the family/blessings posters; poster viewer if wanted
 - P2: Silence GSAP "target not found" warnings on hero mount; true walk-cycle animation for the finale couple
+
+## Update — Frameless ceremony artwork (Dec 2026)
+- 14 event illustrations now have per-scene irregular transparent edges baked into `/assets/events/<id>.webp?v=4` (sizes in `src/data/eventArt.js`); arch frames, shadows and wipe reveal removed in `EventScene.jsx`; haze behind + two sprigs in front with scroll parallax; emerge (fade/un-blur) reveal.
+- Flight trail runs down the right edge in event sections (waypoints in `DestinationScene.jsx`, `WeddingScene.jsx`) and passes behind event articles (`z-[31]`).
+- Calm: the opening now plays in full with Calm on (`Intro.jsx`, `App.js`). Still pending from the approved Calm plan: bus, flight, city reveals and finale still freeze in Calm; Calm still auto-enables from device settings; no toast.
+- Tested: /app/test_reports/iteration_5.json (100%).
+
+## Backlog
+- P1: Finish Calm plan (see above); ChatGPT wedding guide (llm skill loaded, questions unanswered); dress codes
+- P2: Scene-specific foreground details; family/blessings posters section
