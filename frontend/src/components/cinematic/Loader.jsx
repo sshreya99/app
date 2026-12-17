@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { IMG, INTRO_IMG } from '@/data/wedding';
+import { IMG, INTRO_IMG, STORY_IMG } from '@/data/wedding';
 
-const PRELOAD = [IMG.logo, ...Object.values(INTRO_IMG), IMG.coupleRef, IMG.palace, IMG.rumi];
+const PRELOAD = [IMG.logo, ...Object.values(INTRO_IMG), STORY_IMG.ganpati, IMG.coupleRef, IMG.palace, IMG.rumi];
 
 export default function Loader({ onDone }) {
   const [p, setP] = useState(0);

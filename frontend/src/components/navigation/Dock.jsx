@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { BookOpen, Map, CalendarHeart, Ticket, Volume2, VolumeX, Wind, RotateCcw, ChevronDown, Check } from 'lucide-react';
+import { BookOpen, Map, CalendarHeart, Volume2, VolumeX, Wind, RotateCcw, ChevronDown, Check } from 'lucide-react';
 import { useJourney } from '@/context/JourneyContext';
 import { JOURNEY_MODES } from '@/data/wedding';
 
@@ -81,7 +81,7 @@ export const Dock = () => {
           <span className="hidden font-regal text-sm tracking-[0.35em] text-[#F6D6B5] min-[400px]:block">SOOR</span>
         </button>
         <div className="pointer-events-auto hidden sm:flex items-center gap-3 rounded-full bg-[#4A2635]/60 px-4 py-3 backdrop-blur-xl ring-1 ring-[#D9A34B]/40">
-          <span className="font-mono-p text-[10px] tracking-widest text-[#F6D6B5]">SJC</span><Progress /><span className="font-mono-p text-[10px] tracking-widest text-[#F6D6B5]">RJA</span>
+          <span className="font-mono-p text-[10px] tracking-widest text-[#F6D6B5]">SJC</span><Progress /><span className="font-mono-p text-[10px] tracking-widest text-[#F6D6B5]" data-testid="journey-final-code">{journey.destinations[journey.destinations.length - 1].code}</span>
         </div>
         <div className="flex items-center gap-2">
           <JourneySwitch />
@@ -98,7 +98,6 @@ export const Dock = () => {
           <Item icon={BookOpen} label="Passport" testid="dock-passport-button" onClick={() => setPanel('passport')} active={panel === 'passport'} badge={`${got}/${journey.stamps.length}`} />
           <Item icon={Map} label="Map" testid="dock-map-button" onClick={() => setPanel('map')} active={panel === 'map'} />
           <Item icon={CalendarHeart} label="Itinerary" testid="dock-itinerary-button" onClick={() => travelTo(journey.itineraryId, 'The itinerary')} />
-          <Item icon={Ticket} label="RSVP" testid="dock-rsvp-button" onClick={() => travelTo('rsvp', 'Boarding')} />
           <span className="mx-0.5 sm:mx-1 h-6 w-px bg-[#D9A34B]/30" />
           <Item icon={Wind} label={reduced ? 'Calm on' : 'Calm'} testid="dock-reduce-motion-button" onClick={() => setReduced(!reduced)} active={reduced} />
           <Item icon={RotateCcw} label="Replay" testid="dock-replay-intro-button" onClick={replayIntro} />

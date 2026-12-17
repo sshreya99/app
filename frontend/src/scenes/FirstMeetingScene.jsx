@@ -42,7 +42,7 @@ export default function FirstMeetingScene() {
         <div className="absolute inset-x-0 bottom-0 flex justify-center">
           <div className="relative flex items-end">
             <img data-groom src={IMG.groom} alt="Rohan walking in" className="relative h-[42svh] sm:h-[58svh] w-auto origin-bottom drop-shadow-[0_20px_30px_rgba(59,31,43,.5)]" />
-            <img data-bride src={IMG.bride} alt="Surabhi walking in" className="relative -ml-[6%] h-[41svh] sm:h-[56svh] w-auto origin-bottom drop-shadow-[0_20px_30px_rgba(59,31,43,.5)]" />
+            <img data-bride src={IMG.bride} alt="Surabhi walking in" className="relative -ml-[6%] h-[42svh] sm:h-[58svh] w-auto origin-bottom drop-shadow-[0_20px_30px_rgba(59,31,43,.5)]" />
           </div>
         </div>
         <div className="relative z-10 mx-auto max-w-3xl px-6 pt-24 sm:pt-28 text-center text-[#FFF8F0]">

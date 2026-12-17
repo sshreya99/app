@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Volume2, VolumeX, FastForward, Music, Music2 } from 'lucide-react';
 import { audio } from '@/lib/audio';
-import { APPROVED, IMG, INTRO_IMG } from '@/data/wedding';
+import { APPROVED, IMG, INTRO_IMG, STORY_IMG } from '@/data/wedding';
 import { useJourney } from '@/context/JourneyContext';
 import { Suitcase } from '@/components/suitcase/Suitcase';
 import { PassportCover, InsideCover, IdentityPage } from '@/components/passport/PassportPages';
@@ -25,7 +25,7 @@ const useDims = () => {
   return d;
 };
 
-const ORDER = ['sky', 'fall', 'ready', 'unlock', 'rise', 'cover', 'open', 'stamp', 'stamped', 'choose', 'exit'];
+const ORDER = ['sky', 'bless', 'fall', 'ready', 'unlock', 'rise', 'cover', 'open', 'stamp', 'stamped', 'choose', 'exit'];
 const after = (phase, p) => ORDER.indexOf(phase) >= ORDER.indexOf(p);
 
 const Burst = ({ n = 16, color = '#D9A34B', spread = 160, className = '' }) => (
@@ -91,33 +91,27 @@ export default function Intro({ onDone, savedMode }) {
   const later = (fn, ms) => { timers.current.push(setTimeout(fn, ms)); };
   useEffect(() => () => { timers.current.forEach(clearTimeout); }, []);
 
+  // One intentional click starts the whole opening; every later beat plays on its own until the journey choice.
   const begin = () => {
     if (lit) return;
     setLit(true); audio.startMusic();
-    later(startFall, 240);
-  };
-  const startFall = () => { audio.sfx('whoosh'); setPhase('fall');
-    later(() => { setLanded(true); audio.sfx('thud'); }, 1000);
-    later(() => setPhase('ready'), 2100);
-  };
-  const unlock = () => {
-    setPhase('unlock');
-    later(() => { setBuckles([true, false]); audio.sfx('unlock'); }, 250);
-    later(() => { setBuckles([true, true]); audio.sfx('unlock'); }, 700);
-    later(() => { setLidOpen(true); audio.sfx('open'); }, 1150);
-    later(() => setPhase('rise'), 1650);
-    later(() => setPhase('cover'), 3700);
-  };
-  const openPassport = () => {
-    if (phase !== 'cover') return;
-    audio.sfx('page'); setPhase('open');
-    later(() => setPhase('stamp'), 2100);
-    later(() => { audio.sfx('stamp'); setPhase('stamped'); }, 2100 + 1150);
-  };
-  // "Enter the journey" turns the passport to the journey-selection spread.
-  const enter = () => {
-    if (phase !== 'stamped') return;
-    audio.sfx('page'); setPhase('choose');
+    const at = (ms, fn) => later(fn, ms);
+    if (reduced) { at(240, () => setPhase('bless')); at(2200, () => setPhase('choose')); return; }
+    at(240, () => { setPhase('bless'); audio.sfx('chime'); });
+    const T = 3500; // Ganpati blessing
+    at(T, () => { audio.sfx('whoosh'); setPhase('fall'); });
+    at(T + 1000, () => { setLanded(true); audio.sfx('thud'); });
+    at(T + 2100, () => setPhase('ready'));
+    at(T + 2900, () => setPhase('unlock'));
+    at(T + 3150, () => { setBuckles([true, false]); audio.sfx('unlock'); });
+    at(T + 3600, () => { setBuckles([true, true]); audio.sfx('unlock'); });
+    at(T + 4050, () => { setLidOpen(true); audio.sfx('open'); });
+    at(T + 4550, () => setPhase('rise'));
+    at(T + 6500, () => setPhase('cover'));
+    at(T + 7300, () => { audio.sfx('page'); setPhase('open'); });
+    at(T + 9300, () => setPhase('stamp'));
+    at(T + 10450, () => { audio.sfx('stamp'); setPhase('stamped'); });
+    at(T + 12200, () => { audio.sfx('page'); setPhase('choose'); });
   };
   const pick = (m) => {
     if (picked || phase !== 'choose') return;
@@ -208,12 +202,9 @@ export default function Intro({ onDone, savedMode }) {
               )}
               <div className={`page-curl ${chose ? 'run' : ''}`} />
             </div>
-            <div role="button" tabIndex={0} aria-label="Open the passport" data-testid="passport-cover-button"
-              onClick={openPassport} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && openPassport()}
-              className={`absolute right-0 top-0 h-full cq ${phase === 'cover' ? 'cursor-pointer' : ''}`}
+            <div data-testid="passport-cover" className="absolute right-0 top-0 h-full cq"
               style={{ width: d.pageW, transformStyle: 'preserve-3d', transformOrigin: 'left center', transform: `rotateY(${open ? -178 : 0}deg) translateZ(1px)`, transition: 'transform 1.6s cubic-bezier(.6,.05,.2,1)' }}>
-              <motion.div className="face cq" drag={phase === 'cover' ? 'x' : false} dragConstraints={{ left: 0, right: 0 }} dragElastic={0.15}
-                onDragEnd={(e, info) => { if (info.offset.x < -30) openPassport(); }}><PassportCover /></motion.div>
+              <div className="face cq"><PassportCover /></div>
               <div className="face cq" style={{ transform: 'rotateY(180deg)' }}><InsideCover /></div>
               <div className={`page-curl ${open ? 'run' : ''}`} />
             </div>
@@ -234,7 +225,7 @@ export default function Intro({ onDone, savedMode }) {
       </AnimatePresence>
 
       {/* Copy & controls */}
-      <div className={`absolute inset-x-0 flex flex-col items-center px-6 text-center ${phase === 'sky' ? 'top-[15%] sm:top-[8%]' : 'top-[13%] sm:top-[15%]'}`}>
+      <div className={`absolute inset-x-0 flex flex-col items-center px-6 text-center ${phase === 'sky' || phase === 'bless' ? 'top-[15%] sm:top-[8%]' : 'top-[13%] sm:top-[15%]'}`}>
         <AnimatePresence mode="popLayout">
           {phase === 'sky' && (
             <motion.div key="sky" exit={{ opacity: 0, y: -60, filter: 'blur(6px)' }} transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }} className="relative flex flex-col items-center">
@@ -251,18 +242,21 @@ export default function Intro({ onDone, savedMode }) {
               <motion.p className="intro-ink mt-5 max-w-xs text-xs opacity-90" initial={{ opacity: 0 }} animate={{ opacity: 0.9 }} transition={{ delay: 2.6 }}>Gentle music will play. You can mute anytime.</motion.p>
             </motion.div>
           )}
+          {phase === 'bless' && (
+            <motion.div key="bless" initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, y: -40, filter: 'blur(6px)' }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} className="relative flex flex-col items-center" data-testid="ganpati-blessing">
+              <div className="relative h-[42svh] max-h-[380px] min-h-[220px] aspect-square">
+                <div className="ganpati-rays" />
+                <motion.img src={STORY_IMG.ganpati} alt="Lord Ganesha" draggable="false" className="ganpati-img relative h-full w-full rounded-full object-cover"
+                  initial={{ filter: 'brightness(1.6) blur(8px)' }} animate={{ filter: 'brightness(1) blur(0px)' }} transition={{ duration: 1.4 }} />
+              </div>
+              <motion.p className="intro-ink mt-5 font-deva text-3xl text-[#FBE3A1] sm:text-4xl" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 0.9 }}>॥ श्री गणेशाय नमः ॥</motion.p>
+              <motion.p className="intro-ink mt-2 font-serif-c text-lg italic sm:text-xl" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1, duration: 0.9 }}>With the blessings of Lord Ganesha, our journey begins.</motion.p>
+            </motion.div>
+          )}
           {(phase === 'ready' || phase === 'unlock') && (
             <motion.div key="ready" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="flex flex-col items-center gap-6">
               <MaskedLines onLoad lines={['Your invitation', 'has arrived.']} className="intro-ink font-serif-c italic text-4xl sm:text-5xl leading-[1.05]" testid="invitation-arrived-text" />
-              {phase === 'ready' && (
-                <FoilButton onClick={unlock} testid="unlock-journey-button">Unlock Your Journey</FoilButton>
-              )}
             </motion.div>
-          )}
-          {phase === 'cover' && (
-            <motion.p key="hint" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="intro-ink font-regal text-xs tracking-[0.35em] mt-2" data-testid="passport-open-hint">
-              TAP OR SWIPE THE PASSPORT TO OPEN
-            </motion.p>
           )}
         </AnimatePresence>
       </div>
@@ -271,8 +265,7 @@ export default function Intro({ onDone, savedMode }) {
         {phase === 'stamped' && (
           <motion.div key="enter" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ delay: 0.6, duration: 0.8 }}
             className="absolute inset-x-0 bottom-[7%] flex flex-col items-center gap-4 px-6 text-center">
-            <p className="font-regal text-sm tracking-[0.3em] text-[#5a2f33]">JOURNEY APPROVED</p>
-            <FoilButton onClick={enter} testid="enter-journey-button">Enter the Journey</FoilButton>
+            <p className="intro-ink font-regal text-sm tracking-[0.3em]" data-testid="journey-approved-text">JOURNEY APPROVED</p>
           </motion.div>
         )}
       </AnimatePresence>

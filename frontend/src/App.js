@@ -4,7 +4,7 @@ import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { JourneyContext } from '@/context/JourneyContext';
 import { audio } from '@/lib/audio';
 import { scrollToId } from '@/lib/scroll';
-import { STAMPS, IMG, getJourney, isJourneyMode } from '@/data/wedding';
+import { STAMPS, IMG, STORY_IMG, getJourney, isJourneyMode } from '@/data/wedding';
 import Loader from '@/components/cinematic/Loader';
 import Intro from '@/components/cinematic/Intro';
 import Journey from '@/scenes/Journey';
@@ -49,7 +49,7 @@ export default function App() {
     if (stage === 'loading') return undefined;
     let alive = true;
     (async () => {
-      for (const src of Object.values(IMG)) {
+      for (const src of [...Object.values(IMG), ...Object.values(STORY_IMG), ...journey.events.map((e) => e.image)]) {
         if (!alive) return;
         const i = new Image(); i.src = src;
         try { await i.decode(); } catch { /* ignore */ }

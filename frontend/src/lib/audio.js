@@ -113,6 +113,7 @@ class SoorAudio {
       case 'page': this.noise(t, 0.35, { type: 'bandpass', freq: 1800, sweepTo: 4200, q: 0.8, vol: 0.22 }); break;
       case 'stamp': this.tone(t, 160, 0.3, { to: 55, vol: 0.6 }); this.noise(t, 0.12, { freq: 1200, vol: 0.5 }); break;
       case 'whoosh': this.noise(t, 1.4, { type: 'bandpass', freq: 200, sweepTo: 1600, q: 1.2, vol: 0.28 }); break;
+      case 'finale': [293.66, 369.99, 440, 587.33, 739.99, 880, 1174.66].forEach((f, i) => this.pluck(f, t + i * 0.38, 0.09, 3.2)); break;
       case 'chime': bells([1174.66, 1479.98, 1760], 0.22, 0.09); break;
       case 'reveal': bells([587.33, 880, 1174.66, 1760], 0.08, 0.055); break;
       default: this.tone(t, 880, 0.15, { vol: 0.05 });

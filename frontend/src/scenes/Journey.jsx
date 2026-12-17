@@ -8,13 +8,12 @@ import { FlightLayer } from '@/components/flight/FlightLayer';
 import { FlightInterlude } from '@/components/flight/FlightInterlude';
 import JourneyHero from '@/scenes/JourneyHero';
 import CaliforniaScene from '@/scenes/CaliforniaScene';
-import RoutesScene from '@/scenes/RoutesScene';
+import BusScene from '@/scenes/BusScene';
 import FirstMeetingScene from '@/scenes/FirstMeetingScene';
 import MontageScene from '@/scenes/MontageScene';
 import DestinationScene from '@/scenes/DestinationScene';
 import WeddingScene from '@/scenes/WeddingScene';
 import PassportCompleteScene from '@/scenes/PassportCompleteScene';
-import RsvpScene from '@/scenes/RsvpScene';
 import ClosingScene from '@/scenes/ClosingScene';
 
 export default function Journey() {
@@ -80,7 +79,7 @@ export default function Journey() {
       {!reduced && <FlightLayer containerRef={ref} />}
       <JourneyHero />
       <CaliforniaScene />
-      <RoutesScene />
+      <BusScene />
       <FirstMeetingScene />
       <MontageScene />
       {journey.destinations.map((d) => (
@@ -91,7 +90,6 @@ export default function Journey() {
         </div>
       ))}
       <PassportCompleteScene />
-      <RsvpScene />
       <ClosingScene />
     </main>
   );

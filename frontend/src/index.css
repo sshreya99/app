@@ -167,3 +167,10 @@ html.calm *, html.calm *::before, html.calm *::after { animation-duration: 0s !i
 .journey-card:hover, .journey-card:focus-visible { box-shadow: inset 0 0 0 1.5px rgba(217,163,75,.95), 0 12px 22px -10px rgba(59,31,43,.55); }
 .journey-card.is-current { box-shadow: inset 0 0 0 1.5px rgba(89,125,114,.75), 0 6px 14px -8px rgba(59,31,43,.5); }
 .journey-card.is-picked { box-shadow: inset 0 0 0 2px #D9A34B, 0 0 0 3px rgba(251,227,161,.55), 0 0 30px 4px rgba(255,214,140,.75), 0 16px 26px -12px rgba(59,31,43,.6); }
+
+/* Ganpati blessing */
+.ganpati-img { -webkit-mask-image: radial-gradient(circle, #000 52%, transparent 71%); mask-image: radial-gradient(circle, #000 52%, transparent 71%); }
+.ganpati-rays { position: absolute; inset: -38%; border-radius: 50%; background: repeating-conic-gradient(from 0deg, rgba(255,226,160,.5) 0 4deg, transparent 4deg 14deg); -webkit-mask-image: radial-gradient(circle, transparent 30%, #000 36%, transparent 68%); mask-image: radial-gradient(circle, transparent 30%, #000 36%, transparent 68%); animation: spin 50s linear infinite, light-shift 3s ease-in-out infinite alternate; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.bus-bob { animation: bus-bob 1.1s ease-in-out infinite alternate; }
+@keyframes bus-bob { from { transform: translateY(0) rotate(-.15deg); } to { transform: translateY(-2px) rotate(.2deg); } }
